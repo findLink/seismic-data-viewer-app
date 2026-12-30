@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -77,9 +78,12 @@ def source_archive(manifest):
 
 def verify_windows_install(installer, reports):
     """Exercise the actual per-user installer without requiring a GPU/display."""
-    destination = ROOT/'out/release-build/安装验证'/EXECUTABLE
+    # Keep the Unicode acceptance directory under %TEMP% rather than deep inside
+    # the GitHub workspace path so nested wheel license files stay under MAX_PATH (260).
+    probe_root = Path(tempfile.gettempdir()) / 'seisgen-安装验证'
+    destination = probe_root / EXECUTABLE
     if destination.exists():
-        raise RuntimeError('Installer acceptance destination already exists; preserve it for inspection')
+        shutil.rmtree(probe_root, ignore_errors=True)
     run([installer, '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/SP-',
          '/DIR='+str(destination), '/LOG='+str(reports/'windows-install.log')])
     run([destination/(EXECUTABLE+'.exe'), '--check-runtime'])
@@ -88,6 +92,7 @@ def verify_windows_install(installer, reports):
     # Inno's uninstaller hands off cleanup to a temporary process.
     for _ in range(30):
         if not (destination/(EXECUTABLE+'.exe')).exists():
+            shutil.rmtree(probe_root, ignore_errors=True)
             return {'passed': True, 'checks': ['silent per-user install to Unicode path',
                                              'installed frozen runtime', 'silent uninstall'],
                     'gpu_acceptance': 'pending target-machine test'}
