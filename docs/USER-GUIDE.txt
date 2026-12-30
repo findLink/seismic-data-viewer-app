@@ -1,0 +1,111 @@
+地震数据查看器 / Seismic Data Viewer
+
+中文
+====
+1. 完整解压压缩包，保留启动文件与 scripts 文件夹的位置关系。
+2. macOS 26.0+ 双击 Open Viewer.command；Windows 10/11 x64 双击 Open Viewer.bat。
+3. 首次需要联网，自动安装 uv、Python 3.12.15 和 napari，启动窗口会显示进度。
+   正常使用不需要输入命令，也不需要事先安装 Python。
+4. 打开后点击“导入数据…”选择单个文件，或点击“选择整组数据文件夹…”整组导入；也支持将 .npy / .npz 文件或数据文件夹直接拖入窗口打开。
+5. 右侧“导入数据…”／“导入标签…”可分别选择文件；“选择整组数据文件夹…”仍可整组打开。
+6. 右侧顶部“界面语言”或“文件 -> 偏好设置 -> 外观 -> 界面语言”可随时切换中文与英文（包括所有菜单、弹窗和下拉框选项），并自动记住语言与最近目录。若隐藏了右侧面板，可随时从顶部“窗口 -> 数据浏览”或右键任意面板标题栏重新打开。
+
+目录支持的文件：
+  seis.npz  内含 seismic 三维实数数组；或 seis.npy 三维数组。
+  labels.npz 可选，内含 fault_id / layer_id 非负整数或布尔数组，形状须与地震体一致。
+  布尔掩膜会按 0/1 转为整数标签（uint8）；其他类型（如浮点数）不接受。
+  如果两种地震格式同时存在，优先读取 seis.npz。
+  surfaces 是变形前的源层面，不叠加显示。
+
+查看与导出：底部滑块改变切片位置；右侧“视图与图层快捷控制”显示当前切片序号，可一键“居中”、勾选断层(F)／地层(L)显隐、切换二维／三维或重置视角。
+点击“导出当前画面 (PNG)…”可将当前地震剖面或三维视图（含已显示的标签叠加）保存为 PNG 图片，默认文件名自动包含数据名、剖面方向与切片序号。
+鼠标悬停在参数名称、滑块或图标上可查看说明。
+所有菜单、偏好设置与下拉选项（色图、插值、混合方式、三维渲染等）均随中英文实时切换。
+默认灰度地震 + 断层标签，地层标签隐藏。坐标是数组索引，Z 是采样点。
+标签编辑仅在内存中；此查看流程不会自动覆盖数据文件。
+
+启动器是自动准备运行环境的便携脚本，并非捆绑全部依赖的离线 .app / .exe。
+已经缓存依赖后无需重复下载。首次下载失败时，检查网络后重新双击。
+macOS 已进行本机启动与真实数据验证；Windows 入口尚待 Windows 实机验证。
+故障反馈时请保留启动窗口中的错误。
+
+English
+=======
+Source-launcher targets: macOS 26.0+ (actual PySide6 6.12.0 binding minimum), Windows x64.
+1. Extract the entire archive. Keep scripts next to the launchers.
+2. On macOS, double-click Open Viewer.command.
+   On Windows 10/11 x64, double-click Open Viewer.bat.
+3. First launch requires internet. uv, Python 3.12.15 and napari are prepared
+   automatically. A startup window shows progress. No commands are required.
+4. Click Import data… for an individual file, Choose data folder… for a generated folder, or drag & drop .npy / .npz files or a folder directly into the window.
+5. Use Import labels… to add labels separately. Cancel keeps the current data.
+6. Use Language (top of the right panel or File -> Preferences -> Appearance -> Language) to switch Chinese / English across all menus, dialogs, and dropdowns. Language and last folder are saved. If the right panel is hidden, restore it anytime from Window -> Data browser or by right-clicking any panel header.
+
+Input: seis.npz with a 3D real-valued seismic array, or seis.npy.
+Optional labels.npz contains nonnegative integer or boolean fault_id and/or
+layer_id arrays of the same shape. Boolean masks become 0/1 uint8 labels;
+other types such as floats are rejected. seis.npz takes precedence if both
+seismic formats exist.
+The pre-deformation surfaces array is not overlaid.
+
+Browse with the bottom slider, orientation dropdown, slice readout / Center button, Faults (F) / Strata (L) checkboxes, and 2D/3D / Reset view controls.
+Click Export view (PNG)… to save the current rendered canvas (including visible label overlays) as a PNG image with an auto-filled slice filename.
+Hover over controls for help. All menus, Preferences, and dropdown labels follow the selected language.
+Coordinates are array indices; Z is sample index. No files are auto-overwritten.
+
+These are portable bootstrap launchers, not fully bundled offline executables.
+Dependencies are cached after first use. macOS startup and real data were tested;
+the Windows launcher still needs validation on a Windows machine.
+
+Runtime installation documentation: https://docs.astral.sh/uv/getting-started/installation/
+napari viewer documentation: https://napari.org/stable/getting_started/viewer.html
+
+许可 / Licenses
+===============
+本版使用 PySide6 Essentials / Shiboken6 6.12.0，不含 PyQt6 或 PySide6-Addons。
+窗口内“第三方许可…”可打开声明；完整原文位于 项目根目录的 third_party 文件夹。
+阅读 THIRD_PARTY_NOTICES.txt 与 COMMERCIAL_LICENSE_REVIEW.txt 后再进行商业分发。
+当前为源码启动包；不代表捆绑运行时的 .app / .exe 已完成许可审查。
+自定义替换 LGPL 库的启动方式见 THIRD_PARTY_NOTICES.txt。
+
+This version uses PySide6 Essentials / Shiboken6 6.12.0. Read the notices and
+commercial review before redistribution. The third_party folder is mandatory.
+Use the in-app Third-party licenses button to open the notices.
+A source-only launcher audit is not binary redistribution certification.
+
+运行环境资源清理：启动时会从查看器独立环境移除未用的 lxml.isoschematron，
+保留切片、标签、语言和 SVG 导出功能。新版本或未知资源指纹会停止并提示复核。
+闭源二进制分发还有静态 iconv、Qt 组件筛选等事项，详见商用许可报告。
+
+原生离线安装版 / Native offline installers
+==========================================
+原生版单独使用 PySide6 / Qt 6.11.2，Mac 要求 macOS 15.0+。
+Mac 打开对应架构的 DMG，将应用拖到 Applications 后双击。
+Windows 10 1809+/11 x64 双击 Setup.exe 安装，再从开始菜单启动。
+无需安装 Python，也无需首次联网下载依赖。
+安装包、目标平台状态报告及匹配第三方源码包位于 dist/installers。
+分发时保留安装包内 legal 目录，并同时提供匹配第三方源码包。
+签名、Windows 实机验收及许可材料审查状态以对应 RELEASE-STATUS.json 为准。
+
+Native installers use PySide6 / Qt 6.11.2 and require macOS 15.0+ or Windows 10 1809+/11 x64.
+Open the Mac DMG and drag the app to Applications, or run the Windows Setup.exe.
+Python and first-launch network access are not required. Keep the matching
+third-party source archive with any redistributed installer. Read the target's
+RELEASE-STATUS.json for signing, license-material review and acceptance status.
+
+独立文件导入（1.0.1） / Independent file imports
+================================================
+先点击“导入数据…”选择任意命名的.npy或.npz三维数据；没有标签也能查看。
+再点击“导入标签…”选择来自任意目录的.npy或.npz标签文件。
+NPZ多数组可选择字段；标准fault_id／layer_id会自动识别，单个标签数组
+可选择断层或地层。标签必须是与数据形状一致的非负整数或布尔掩膜；
+布尔掩膜按 0/1 转为整数标签。
+更换标签保留切片位置、对比度和其他标签；更换数据会清除旧标签。
+取消或导入失败保留当前内容。单独导入的标签仍支持编辑，不直接改写原文件。
+Use Import data… first, then Import labels… for files in separate locations.
+Both accept.npy/.npz; multi-array NPZ files offer an array chooser. Labels must
+be nonnegative integers or boolean masks matching the 3D data shape; boolean
+masks become 0/1 integer labels. Importing new data clears old labels; importing
+labels preserves the current image/view and other labels.
+
+1.0.2：采用新名称、专用图标和标准拖入 Applications 安装界面。原生 Mac 安装包仅提供 Apple Silicon（M 系列）；Intel 已停止构建。

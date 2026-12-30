@@ -1,0 +1,86 @@
+[
+  {
+    "font": "vispy/util/fonts/data/OpenSans-Bold.ttf",
+    "notices": [
+      {
+        "name_id": 0,
+        "text": "Digitized data copyright © 2010-2011, Google Corporation."
+      },
+      {
+        "name_id": 8,
+        "text": "Ascender Corporation"
+      },
+      {
+        "name_id": 13,
+        "text": "Licensed under the Apache License, Version 2.0"
+      },
+      {
+        "name_id": 14,
+        "text": "http://www.apache.org/licenses/LICENSE-2.0"
+      }
+    ]
+  },
+  {
+    "font": "vispy/util/fonts/data/OpenSans-BoldItalic.ttf",
+    "notices": [
+      {
+        "name_id": 0,
+        "text": "Digitized data copyright © 2010-2011, Google Corporation."
+      },
+      {
+        "name_id": 8,
+        "text": "Ascender Corporation"
+      },
+      {
+        "name_id": 13,
+        "text": "Licensed under the Apache License, Version 2.0"
+      },
+      {
+        "name_id": 14,
+        "text": "http://www.apache.org/licenses/LICENSE-2.0"
+      }
+    ]
+  },
+  {
+    "font": "vispy/util/fonts/data/OpenSans-Italic.ttf",
+    "notices": [
+      {
+        "name_id": 0,
+        "text": "Digitized data copyright © 2010-2011, Google Corporation."
+      },
+      {
+        "name_id": 8,
+        "text": "Ascender Corporation"
+      },
+      {
+        "name_id": 13,
+        "text": "Licensed under the Apache License, Version 2.0"
+      },
+      {
+        "name_id": 14,
+        "text": "http://www.apache.org/licenses/LICENSE-2.0"
+      }
+    ]
+  },
+  {
+    "font": "vispy/util/fonts/data/OpenSans-Regular.ttf",
+    "notices": [
+      {
+        "name_id": 0,
+        "text": "Digitized data copyright © 2010-2011, Google Corporation."
+      },
+      {
+        "name_id": 8,
+        "text": "Ascender Corporation"
+      },
+      {
+        "name_id": 13,
+        "text": "Licensed under the Apache License, Version 2.0"
+      },
+      {
+        "name_id": 14,
+        "text": "http://www.apache.org/licenses/LICENSE-2.0"
+      }
+    ]
+  }
+]

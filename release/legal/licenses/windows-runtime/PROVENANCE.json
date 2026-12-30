@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "retrieved_at_utc": "2026-10-15T16:35:56.024653+00:00",
+  "scope": "Windows CPython 3.12.15 / python-build-standalone 20261003 runtime notice and Microsoft redistribution reference collection",
+  "windows_native_artifact_inspected": false,
+  "final_runtime_dll_paths_versions_hashes_signatures": "PENDING_WINDOWS_BUILD",
+  "microsoft_redistribution_entitlement": "CONDITIONAL_DOWNSTREAM_CHAIN_PENDING_ACTUAL_RUNTIME_LICENSE_AND_PROVENANCE",
+  "microsoft_source_delivery_required": false,
+  "source_delivery_note": "No Microsoft corresponding-source obligation has been inferred. Applicable binary redistribution permission and protective conditions must be documented.",
+  "license_landing_pages": [
+    "https://visualstudio.microsoft.com/license-terms/vs2022-cruntime/",
+    "https://visualstudio.microsoft.com/license-terms/vs2022-ga-community/",
+    "https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files?view=msvc-170",
+    "https://raw.githubusercontent.com/python/cpython/v3.12.15/PC/crtlicense.txt"
+  ],
+  "files": [
+    {
+      "path": "CPython-3.12.15-Windows-Additional-Conditions.txt",
+      "bytes": 1738,
+      "sha256": "3c71b3ae243121f6f227374cd1ef7c59ed07b1969b330d0e947f91a3a1b3fd73",
+      "source_archive": "out/release-sources/native/Python-3.12.15.tar.xz",
+      "source_archive_sha256": "c2c4321961fab0fb999d66e0cecf521c2ab3994c7992873ea99e306c1094fd5a",
+      "member": "Python-3.12.15/PC/crtlicense.txt",
+      "copy_status": "exact archive member bytes"
+    },
+    {
+      "path": "LICENSE.tcl.txt",
+      "bytes": 2255,
+      "sha256": "c0a69a2bfd757361ec7e6143973b103c90409316b49e9c88db26ad6388e79f16",
+      "source_archive": "out/release-sources/native/python-build-standalone-20261003.tar.gz",
+      "source_archive_sha256": "64204f49b71b9041dbcaf38becaca77681a7d04b851d5adb5fe0f7eec1e3c3c4",
+      "member": "python-build-standalone-20261003/LICENSE.tcl.txt",
+      "copy_status": "exact archive member bytes"
+    },
+    {
+      "path": "LICENSE.tix.txt",
+      "bytes": 2826,
+      "sha256": "3ac5cdd0bef6c43ce34c6a7ced452081d9e5a0bf94082b9f9147d23ec9e214f5",
+      "source_archive": "out/release-sources/native/python-build-standalone-20261003.tar.gz",
+      "source_archive_sha256": "64204f49b71b9041dbcaf38becaca77681a7d04b851d5adb5fe0f7eec1e3c3c4",
+      "member": "python-build-standalone-20261003/LICENSE.tix.txt",
+      "copy_status": "exact archive member bytes"
+    },
+    {
+      "path": "LICENSE.zlib.txt",
+      "bytes": 995,
+      "sha256": "818922b2620f12801a12bf78e399644a30990e66824abd8ca8ec24d451d6f92c",
+      "source_archive": "out/release-sources/native/python-build-standalone-20261003.tar.gz",
+      "source_archive_sha256": "64204f49b71b9041dbcaf38becaca77681a7d04b851d5adb5fe0f7eec1e3c3c4",
+      "member": "python-build-standalone-20261003/LICENSE.zlib.txt",
+      "copy_status": "exact archive member bytes"
+    },
+    {
+      "path": "Microsoft-Visual-Cpp-2015-2022-Runtime-EULA.docx",
+      "bytes": 39644,
+      "sha256": "f1e3d56ceb2ad68aae0711b910375009e651ac5530fa0760f0dea6e81e54fae1",
+      "source_url": "https://visualstudio.microsoft.com/wp-content/uploads/2021/09/Visual-C-Runtime-2015-2022-License-1.docx",
+      "final_url": "https://visualstudio.microsoft.com/wp-content/uploads/2021/09/Visual-C-Runtime-2015-2022-License-1.docx",
+      "copy_status": "exact HTTP response body",
+      "role": "reference; not proof of license entitlement or the exact final DLL license"
+    },
+    {
+      "path": "Microsoft-Visual-Cpp-2015-2022-Runtime-EULA.txt",
+      "bytes": 6619,
+      "sha256": "21af462760462b3b459982f4dcc121893f236909397ec17f6110be34d0747eef",
+      "source_file": "Microsoft-Visual-Cpp-2015-2022-Runtime-EULA.docx",
+      "copy_status": "plain paragraph text extracted from DOCX; automatic list numbering/formatting remain in original DOCX",
+      "role": "readable reference; original DOCX controls formatting"
+    },
+    {
+      "path": "Microsoft-Visual-Studio-2022-Community-EULA.docx",
+      "bytes": 62859,
+      "sha256": "41a207b10c8ab91d0d2f10a854715f73dca54509581692d2fe179aa3ffcb8540",
+      "source_url": "https://visualstudio.microsoft.com/wp-content/uploads/2021/11/Visual-Studio-2022-Community-License-EN.docx",
+      "final_url": "https://visualstudio.microsoft.com/wp-content/uploads/2021/11/Visual-Studio-2022-Community-License-EN.docx",
+      "copy_status": "exact HTTP response body",
+      "role": "reference; not proof of license entitlement or the exact final DLL license"
+    },
+    {
+      "path": "Microsoft-Visual-Studio-2022-Community-EULA.txt",
+      "bytes": 19036,
+      "sha256": "ea5f0eeacaf9db6519fd83aee37ee6c7063ffbe92aa2ca04aab6f26ca2be7f3b",
+      "source_file": "Microsoft-Visual-Studio-2022-Community-EULA.docx",
+      "copy_status": "plain paragraph text extracted from DOCX; automatic list numbering/formatting remain in original DOCX",
+      "role": "readable reference; original DOCX controls formatting"
+    },
+    {
+      "path": "Microsoft-Visual-Studio-2022-Redistribution-REFERENCE.html",
+      "bytes": 62616,
+      "sha256": "37bdedf9831ba710ba4c37afcc51adeb193d630f7ec5cb2dffc350bec185511e",
+      "source_url": "https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution",
+      "final_url": "https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution",
+      "copy_status": "exact HTTP response body",
+      "role": "reference; not proof of license entitlement or the exact final DLL license"
+    },
+    {
+      "path": "README-REDISTRIBUTION-STATUS.txt",
+      "bytes": 9944,
+      "sha256": "c9e6ff0566601c82405c8a95044ad84c6c52ad04696ea0ff1a59769db18a850e",
+      "copy_status": "original engineering assessment",
+      "role": "conditional chain and pending Windows native checks"
+    }
+  ],
+  "application_terms_integration": "APPLICATION-TERMS.txt includes Microsoft-only downstream protective conditions and explicitly preserves other components LGPL rights."
+}

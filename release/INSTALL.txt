@@ -1,0 +1,10 @@
+Seismic Data Viewer / 地震数据查看器 1.0.3
+
+Mac: Apple Silicon (M-series), macOS 15+. Open the DMG and drag the app into Applications.
+Windows: x64 (Windows 10 1809+ / Windows 11). Run Setup.exe.
+Normal users need only the platform installer. The demo ZIP contains original synthetic 3D arrays; extract and open or drag its folder into the app. No GitHub login is required for public downloads.
+Personal and commercial use is permitted under LICENSE.txt; third-party components retain their own licenses, notices, and library-replacement rights.
+Mac uses ad-hoc signing (not Developer ID notarized). Windows is not publisher-signed.
+Use SHA256SUMS.txt to verify download integrity.
+
+公开下载，无需登录 GitHub。请按平台下载 DMG（Mac M 系列）或 Setup.exe（Windows x64）；演示数据是完全合成的三维地震与标签示例。详细功能、源码运行方式及数据格式说明见仓库首页 README。

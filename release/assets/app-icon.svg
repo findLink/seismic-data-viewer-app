@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#214966"/><stop offset=".56" stop-color="#123047"/><stop offset="1" stop-color="#081B30"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#6FE5D6"/><stop offset="1" stop-color="#39B5C9"/>
+    </linearGradient>
+    <clipPath id="clip"><rect x="64" y="64" width="896" height="896" rx="200"/></clipPath>
+  </defs>
+  <rect x="64" y="86" width="896" height="874" rx="200" fill="#071B2B" opacity=".18"/>
+  <rect x="64" y="64" width="896" height="896" rx="200" fill="url(#tile)"/>
+  <g clip-path="url(#clip)">
+    <path d="M64 736 Q300 650 512 712 T960 700 V960 H64Z" fill="#2D6279" opacity=".28"/>
+    <path d="M64 852 Q300 770 512 826 T960 810 V960 H64Z" fill="#488A91" opacity=".17"/>
+    <path d="M208 597 C305 550 347 612 429 588 S558 550 620 588 S736 604 816 563" fill="none" stroke="#3B728A" stroke-width="29" stroke-linecap="round"/>
+    <path d="M208 708 C305 661 347 723 429 699 S558 661 620 699 S736 715 816 674" fill="none" stroke="url(#band)" stroke-width="29" stroke-linecap="round"/>
+    <path d="M208 799 C305 752 347 814 429 790 S558 752 620 790 S736 806 816 765" fill="none" stroke="#A0EADD" stroke-width="23" stroke-linecap="round" opacity=".9"/>
+    <path d="M208 433 H343 L395 364 L454 518 L522 259 L590 463 L640 397 L682 433 H816" fill="none" stroke="#ECFAF7" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="522" cy="259" r="22" fill="#F3B885"/>
+  </g>
+  <rect x="66" y="66" width="892" height="892" rx="198" fill="none" stroke="#A1DCD8" stroke-opacity=".18" stroke-width="4"/>
+</svg>

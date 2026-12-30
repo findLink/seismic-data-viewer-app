@@ -1,0 +1,141 @@
+Seisgen Viewer — Third-party notices / 第三方许可与声明
+Review date / 核查日期: 2026-10-15
+
+中文说明
+========
+本查看器使用 napari 0.9.2、PySide6 Essentials / Shiboken6 6.12.0，
+以及 dependency_inventory.csv 中列出的 Python 依赖。已移除 PyQt6、
+PyQt6-Qt6、PyQt6-sip；不安装 PySide6-Addons。
+
+本发行物是源码与双击启动器的压缩包。它不包含 Python、uv、Qt、PySide、
+第三方 wheel 或共享库二进制；启动器通过上游包管理服务另行安装依赖。
+以下核查针对锁定的 Python 3.12.15、macOS 14+（Apple Silicon / Intel）
+和 Windows x64 依赖。Windows 运行效果尚待实机验证；不承诺原生 ARM64。
+这些声明仅说明第三方组件的许可，不为本项目自有代码另行选择许可证。
+
+1. 原文与版本清单
+   third_party/dependency_inventory.csv：每个已检查 wheel 的版本、平台和许可元数据。
+   third_party/dependency_inventory.json：依赖关系、wheel/source 下载地址及证据哈希。
+   third_party/licenses/：从对应 wheel 提取的版权、许可、NOTICE 和字体声明。
+   third_party/upstream/qt/：Qt / PySide / Shiboken 的版本化官方许可与原生组件声明。
+   third_party/upstream/common/：补充的 FreeType、Apache、MPL、Python、uv 许可原文。
+   COMMERCIAL_LICENSE_REVIEW.txt：核查结论、适用范围及分发注意事项。
+
+2. PySide / Shiboken / Qt
+   对适用的库采用 LGPLv3 选项。LGPLv3 与其引用的 GPLv3 原文一并提供。
+   Qt 的不同模块、工具和内嵌组件可能有不同许可；并非整个 Essentials wheel
+   都具有单一许可证。包含 GPL 文本不代表将本应用整体选择为 GPL。
+   本查看器使用 Qt Core / GUI / Widgets / OpenGL 等接口，动态加载共享库，
+   不使用 Qt Addons、QML 应用、Designer、Help 或其他开发工具来实现产品功能。
+   本项目未修改 PySide / Shiboken / Qt 上游库。
+
+   用户可以修改或替换 LGPL 库，并为调试这些修改而进行必要的逆向工程。
+   本项目对第三方 LGPL 组件不施加禁止上述行为的额外条款；产品未来的
+   EULA 也不得抵消这些权利。替换方法见下方 English 的 Library replacement。
+   普通双击入口使用锁定环境；替换库时直接使用自行维护的 Python 环境启动，
+   从而避免 uv 按锁文件重新同步依赖。应用不校验或封锁替换库的文件哈希。
+
+   如果今后把这些库打进 .app / .exe / 安装包或自己托管分发 wheel，需另行
+   核查实际二进制、工具、插件和原生依赖，并落实对应源码、构建材料、
+   库替换／重链接及适用的安装信息义务。这里的上游链接不是源码提供承诺。
+
+3. 其他组件
+   napari 等多数 Python 包采用 BSD、MIT、Apache、ISC 或类似许可，保留其
+   原始版权、完整许可和免责声明。不得暗示 napari 或作者为产品背书。
+   certifi、tqdm 的部分文件以及 pyzmq 捆绑的 ZeroMQ 有 MPL-2.0 条件；
+   对覆盖文件的源码提供、修改声明等义务不会因整体应用闭源而消失。
+   对应版本的 source archive URL 已记录；自行再分发时需落实适用义务。
+   debugpy 虽以 MIT 标注，所带 PyDev.Debugger 有 EPL-1.0 等独立条款；
+   已附原始 ThirdPartyNotices.txt，覆盖组件的源码、通知和商业分发责任仍适用。
+
+   NumPy / SciPy wheel 内的 OpenBLAS、LAPACK、GCC/Fortran runtime 等
+   使用各自许可。保留完整 wheel 声明及 GCC Runtime Library Exception；
+   不应把含有该例外的运行库简单认定为要求本应用整体 GPL。
+   lxml 上游 LICENSES.txt 指出的未明确授权 Schematron 资源，已通过
+   查看器独立运行环境的准备步骤移除：删除整个未用 isoschematron 子包，
+   保留 etree/XML/XPath/XSLT/SVG；修改记录写入安装元数据并随规则提供。
+   原始上游声明仍保留以说明出处和其他组件许可。升级/重装后会再次核验。
+   lxml 原生扩展中保留的 iconv 另受 LGPL 2.1 约束；本机确认为静态链接。
+   未来捆绑该二进制时，须落实相应源码与重链接材料，或使用合规替换构建。
+   PySide6 Essentials 中未用的 GPL Qt 模块/QML/工具也不能按 LGPL 整包
+   处理；未来专有安装包需排除未用内容或履行其独立分发条款。详见报告。
+
+   FreeType 的原生库选择 FreeType License (FTL) 选项，声明如下：
+   Portions of this software are copyright © 2023 The FreeType Project
+   (www.freetype.org). All rights reserved.
+   本机 freetype-py runtime 检测到 FreeType 2.13.2；其他 wheel 的原生构建
+   可能不同。Pillow Windows wheel 还带有 FreeType 2.14.3；每份原生库均
+   须保留其版权与 FTL credit，未来捆绑时应逐份确认版本与年份。
+
+   napari-resources 的 Alata / AlataPlus / M PLUS 字体有单独 OFL 声明。
+   Vispy 所带的 Open Sans 字体原始内嵌声明为 Apache-2.0，版权包括
+   Google Corporation 2010–2011 和 Ascender Corporation；见 FONT-NOTICES.json。
+   此包只附带声明，不重新分发这些字体二进制。
+
+4. 审查边界
+   当前资料是工程许可核查证据，不是法律认证，也不是所有未来打包方式的
+   合规保证。未包括任意用户安装插件、训练数据、地质数据、系统图形驱动
+   或未来增加的依赖。改变锁文件、发行平台或二进制打包方式后须重新核查。
+
+English notice and library replacement
+======================================
+This source-only viewer uses napari, PySide6 Essentials and Shiboken6, together
+with the exact dependencies listed in third_party/dependency_inventory.*.
+Original copyright notices, license conditions and warranty disclaimers are
+retained in third_party/licenses/ and third_party/upstream/.
+No upstream author or project endorses this application.
+
+The PySide/Shiboken/eligible Qt library license option selected here is LGPLv3.
+Other modules, tools, fonts and native components retain their own licenses.
+LGPLv3 and GPLv3 texts are included. No changes were made to those libraries.
+Users may modify/replace these LGPL libraries and reverse-engineer the combined
+application for debugging such modifications, to the extent required by LGPLv3.
+No additional application terms are intended to restrict those rights.
+
+Library replacement:
+  1. Keep a separate CPython environment compatible with this source viewer.
+  2. Install the viewer's non-Qt requirements and your compatible modified
+     PySide6 / Shiboken6 / Qt shared libraries, following their build instructions.
+  3. Run the source directly with that environment's interpreter, without uv run:
+
+       /path/to/custom-environment/bin/python scripts/view_napari.py
+
+     Windows equivalent:
+
+       C:\path\to\custom-environment\Scripts\python.exe scripts\view_napari.py
+
+  QT_API is set to pyside6, but no exact runtime version/hash check blocks a
+  compatible modified library. Do not use the normal locked launchers for this
+  route, since they synchronize back to the audited dependencies. The complete
+  application Python source is included and may be adapted for compatibility.
+
+This ZIP does not bundle Python/uv/Qt binaries, wheels or fonts. Upstream URLs
+are provenance/source locations, not a blanket written offer or substitute for
+complete corresponding library source/build materials if you redistribute
+binaries. Future binary distributors must arrange an applicable source-delivery
+mechanism and satisfy replacement/relinking and installation-information duties.
+MPL-covered files similarly retain their source/notice obligations.
+
+The prepared runtime excludes the unused lxml.isoschematron subtree; upstream
+license texts describe the original complete distribution. A modification
+record is retained in installed lxml metadata. Normal XML/XPath/XSLT/SVG code
+is retained. Static LGPL-2.1 iconv inside lxml needs a compliant source/relink
+route if its binary is redistributed; unused GPL Qt modules/QML/tools must be
+excluded from the proprietary minimal profile or distributed under their own
+terms. The source-only ZIP does not claim those future binary duties fulfilled.
+
+The native FreeType license option is FTL. Portions of this software are
+copyright © 2023 The FreeType Project (www.freetype.org). All rights reserved.
+Font-specific notices, native-library runtime exceptions and other original
+third-party terms take precedence over summary classifications.
+
+Primary references:
+https://github.com/napari/napari/blob/v0.9.2/LICENSE
+https://pypi.org/project/PySide6-Essentials/6.12.0/
+https://www.qt.io/development/open-source-lgpl-obligations
+https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.0-src/
+https://doc.qt.io/qt-6/licenses-used-in-qt.html
+https://www.mozilla.org/MPL/2.0/
+https://freetype.org/license.html
+https://docs.astral.sh/uv/reference/policies/license/
+https://docs.python.org/3.12/license.html

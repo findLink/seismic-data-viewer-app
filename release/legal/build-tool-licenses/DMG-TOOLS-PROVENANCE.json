@@ -1,0 +1,29 @@
+{
+  "scope": "Build-only tools; code is not distributed in the frozen viewer",
+  "files": [
+    {
+      "package": "dmgbuild",
+      "version": "1.6.7",
+      "license_expression": "MIT",
+      "path": "dmgbuild/LICENSE",
+      "sha256": "0c55c0e46d70cb1677195e50e233d51e1d1c6ae8b73b71a211a25d98b30071f2",
+      "source_url": "https://pypi.org/project/dmgbuild/1.6.7/"
+    },
+    {
+      "package": "ds-store",
+      "version": "1.3.3",
+      "license_expression": "MIT",
+      "path": "ds-store/LICENSE",
+      "sha256": "7d0f4e9418ac55d7e6e03d4aead4cce9ecafe9ea533cf7fb89574193adcf9016",
+      "source_url": "https://pypi.org/project/ds-store/1.3.3/"
+    },
+    {
+      "package": "mac-alias",
+      "version": "2.2.3",
+      "license_expression": "MIT",
+      "path": "mac-alias/LICENSE",
+      "sha256": "b2eede0626e8dc9fa6f108c896345dbb193282156537c2025d8f5daedc4e58fe",
+      "source_url": "https://pypi.org/project/mac-alias/2.2.3/"
+    }
+  ]
+}

@@ -9,16 +9,16 @@
 
 Seismic Data Viewer 是一个用于检查 **三维 NPY / NPZ 地震数据、断层标签与地层标签**的桌面工具。适合数据检查、标注核对、教学演示，以及模型输出的可视化检查。日常使用不需要终端，不需要安装 Python；安装后可以离线打开本地文件。
 
-这是应用的**公开下载与反馈仓库**。应用源码保持私有，软件按[应用许可](LICENSE.txt)免费提供个人及商业使用；它不是开源项目。第三方组件保留各自许可。
+这是应用的**官方源码、安装包下载与反馈仓库**。软件按[应用许可](LICENSE.txt)免费提供个人及商业使用，同时在 [Releases](https://github.com/findLink/seismic-data-viewer-app/releases/latest) 提供免安装 Python 的离线安装包；第三方组件保留各自许可。
 
 ## 下载与试用
 
 | 平台 | 安装包 | 要求 |
 | --- | --- | --- |
-| Apple Silicon Mac | [下载 Mac DMG](https://github.com/findLink/seismic-data-viewer-app/releases/download/v1.0.2/Seismic-Data-Viewer-1.0.2-macos-arm64.dmg) | M 系列，macOS 15+；不提供 Intel Mac 版 |
-| Windows | [下载 Windows 安装包](https://github.com/findLink/seismic-data-viewer-app/releases/download/v1.0.2/Seismic-Data-Viewer-1.0.2-windows-x64-setup.exe) | x64；安装器最低要求 Windows 10 1809 |
+| Apple Silicon Mac | [下载 Mac DMG](https://github.com/findLink/seismic-data-viewer-app/releases/download/v1.0.3/Seismic-Data-Viewer-1.0.3-macos-arm64.dmg) | M 系列，macOS 15+；不提供 Intel Mac 版 |
+| Windows | [下载 Windows 安装包](https://github.com/findLink/seismic-data-viewer-app/releases/download/v1.0.3/Seismic-Data-Viewer-1.0.3-windows-x64-setup.exe) | x64；安装器最低要求 Windows 10 1809 |
 
-**[查看最新版及全部附件](https://github.com/findLink/seismic-data-viewer-app/releases/latest)** · [下载合成演示数据](https://github.com/findLink/seismic-data-viewer-app/releases/download/v1.0.2/Seismic-Data-Viewer-1.0.2-demo-data.zip)
+**[查看最新版及全部附件](https://github.com/findLink/seismic-data-viewer-app/releases/latest)** · [下载合成演示数据](https://github.com/findLink/seismic-data-viewer-app/releases/download/v1.0.3/Seismic-Data-Viewer-1.0.3-demo-data.zip)
 
 下载**无需登录 GitHub**。普通使用只需下载安装包；第三方源码包是许可配套材料，无需安装。Windows 界面/GPU 功能仍待更多实机测试。Mac 当前使用 ad-hoc 签名，尚无 Apple Developer ID/公证；Windows 尚无发布者签名。
 
@@ -30,13 +30,13 @@ Seismic Data Viewer 是一个用于检查 **三维 NPY / NPZ 地震数据、断�
 
 | 功能 | 使用方式 |
 | --- | --- |
-| **分别导入数据与标签** | 数据和标签可以在不同目录，先导入三维数据，再导入形状相同的标签；文件名不受固定名称限制。 |
-| **三方向切片** | 选择固定 X、Y 或 Z 的剖面，拖动底部滑块逐张查看，检查空间位置是否对齐。 |
-| **标签开关与叠加** | 分别显示/隐藏断层、地层，调节透明度，对照原始振幅查看边界与标注。 |
-| **三维体与标签视图** | 在二维/三维之间切换，查看体数据与标签的空间分布；效果和速度取决于 GPU、驱动及数据规模。 |
+| **分别导入与拖拽打开** | 数据和标签可以在不同目录，支持按钮选择或直接把 `.npy` / `.npz` 及文件夹拖入窗口打开；文件名不受固定名称限制。 |
+| **三方向切片与一键居中** | 选择固定 X、Y 或 Z 的剖面，实时查看当前切片序号并可一键跳回中心切片。 |
+| **标签快捷开关与叠加** | 右侧直接勾选断层(F)／地层(L)显隐，调节透明度，对照原始振幅查看边界与标注。 |
+| **三维体与标签视图** | 一键在二维/三维之间切换或重置视角，查看体数据与标签的空间分布。 |
 | **显示参数** | 调整对比度、伽马、色图、插值和三维渲染方式；这些操作改变显示，不改变原始振幅数据。 |
-| **编辑与导出** | 使用标签画笔、点和形状图层进行核对与标记，按需要保存图层或导出视图；请将结果另存。 |
-| **中文 / English** | 界面可随时切换语言，无需重新加载；鼠标停在按钮和参数上可看功能说明。 |
+| **一键导出 PNG 与标注** | 右侧一键导出当前高清 PNG 画面（自动命名剖面与切片号），并支持标签画笔、点和形状图层核对标记。 |
+| **全量中文 / English** | 所有菜单、偏好设置、下拉选项及悬停说明均支持中英实时切换；若隐藏了右侧面板，可从“窗口 → 数据浏览”随时恢复。 |
 | **高级控制台** | 保留 Python 控制台，供熟悉 NumPy/napari 的用户进行进一步检查；普通浏览无需使用。 |
 
 <table><tr><td width="50%"><img src="assets/strata-overlay.jpg" alt="地层标签半透明叠加"><br><b>地层叠加</b>：在振幅剖面上检查类别边界。</td><td width="50%"><img src="assets/volume-3d.jpg" alt="英文界面的三维体与标签"><br><b>三维查看</b>：检查体数据、地层和断层的空间分布。</td></tr></table>
@@ -56,7 +56,7 @@ Seismic Data Viewer 是一个用于检查 **三维 NPY / NPZ 地震数据、断�
 ## 数据格式与标签约定
 
 - 数据：非空三维**实数数值数组**，`.npy` 或 `.npz`；多数组 NPZ 可选择要显示的键。
-- 标签：与数据形状完全一致的三维**非负整数 ID 数组**；0 作为背景，其他 ID 作为类别/实例显示。单个数组可指定为断层或地层。
+- 标签：与数据形状完全一致的三维**非负整数 ID 数组**，或 **`bool` 二值掩膜**（自动转为 0/1 的 `uint8` 标签）；0 作为背景，其他 ID 作为类别/实例显示。单个数组可指定为断层或地层。
 - 标准 `labels.npz` 可使用 `fault_id` 和 `layer_id` 键，自动识别断层与地层。
 - 文件夹模式：`seis.npy`，或包含 `seismic` 键的 `seis.npz`；同目录的 `labels.npz` 为可选标签。
 - 坐标显示为**数组索引**，Z 是采样点；不自动换算地理坐标、距离或深度。当前主导入流程不直接读取 SEG-Y，请先自行转换为 NumPy 数组。
@@ -94,6 +94,10 @@ Seismic Data Viewer 是一个用于检查 **三维 NPY / NPZ 地震数据、断�
 - [查看更新](https://github.com/findLink/seismic-data-viewer-app/releases)：下载入口持续使用同一个公开仓库。
 - 欢迎分享真实使用体验；
 
+## 从源码运行与二次开发
+
+除直接下载上方安装包外，也可双击仓库根目录的 `Open Viewer.command`（Mac）或 `Open Viewer.bat`（Windows）从源码启动，或参考 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) 使用锁定环境开发与打包。
+
 ## 第三方与许可
 
-软件基于 napari、PySide6/Qt、NumPy、VisPy 等组件构建。应用源码未在此仓库公开；对应第三方源码材料、原始许可声明及库替换信息按适用许可提供。Release 中的 `third-party-sources.tar.gz` 仅用于第三方许可配套，不是本应用的完整源码。请保留与平台匹配的材料。
+软件基于 napari、PySide6/Qt、NumPy、VisPy 等组件构建，完整源码与构建配置已在本仓库提供；对应第三方源码材料、原始许可声明及 LGPL 库替换信息按适用许可随附。

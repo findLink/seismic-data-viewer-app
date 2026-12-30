@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "qt_version": "6.11.2",
+  "scope": "Fresh exact native release wheel license/METADATA/config evidence; universal2 wheel covers both Mac architectures; legacy6.12 evidence is separate",
+  "wheels": [
+    {
+      "name": "PySide6-Essentials",
+      "version": "6.11.2",
+      "filename": "pyside6_essentials-6.11.2-cp310-abi3-macosx_13_0_universal2.whl",
+      "url": "https://files.pythonhosted.org/packages/6f/16/0b7ecf89ebada82ed0430be33809ff325761ece83104f8635b1bd101fcd0/pyside6_essentials-6.11.2-cp310-abi3-macosx_13_0_universal2.whl",
+      "bytes": 110800753,
+      "wheel_sha256_pypi": "77795c145202e65a78d88f7cd409d186e3ba23d159bdb3ba2dcd159ae5e5f0d9",
+      "wheel_sha256_actual": null,
+      "whole_wheel_hash_verified": false,
+      "integrity": "Member ZIP CRC checked; every saved file SHA256 computed; full wheel hash separately labeled",
+      "targets": [
+        "macos-arm64",
+        "macos-x86_64"
+      ],
+      "metadata_license_expression": null,
+      "evidence_files": [
+        {
+          "member": "PySide6/_config.py",
+          "path": "wheels/pyside6_essentials-6.11.2-cp310-abi3-macosx_13_0_universal2.whl/PySide6/_config.py",
+          "sha256": "44c406200ee901806caab3b096fc3e9f99ec8a63ccc40b5f0a764c8d56fcddeb",
+          "bytes": 878
+        },
+        {
+          "member": "pyside6_essentials-6.11.2.dist-info/METADATA",
+          "path": "wheels/pyside6_essentials-6.11.2-cp310-abi3-macosx_13_0_universal2.whl/pyside6_essentials-6.11.2.dist-info/METADATA",
+          "sha256": "a4e0d97dfc9aeb7f65f42c05281fdc0372297a95d1a3e498df14806729644677",
+          "bytes": 3637
+        }
+      ],
+      "metadata_license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+      "license_files": [],
+      "license_text_note": "Wheel license payload recorded exactly; LGPL/GPL license texts and bundled-component attributions supplied separately from matching6.11.2 official source archives."
+    },
+    {
+      "name": "PySide6-Essentials",
+      "version": "6.11.2",
+      "filename": "pyside6_essentials-6.11.2-cp310-abi3-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/dc/09/d2662684aee4d3f027ff9b1e965f22301bc28ffc5b7f167658508e4475dc/pyside6_essentials-6.11.2-cp310-abi3-win_amd64.whl",
+      "bytes": 76913043,
+      "wheel_sha256_pypi": "c8a29def77032773a30879f7f24415b5395ad08592d147c170824ef4c735dfc1",
+      "wheel_sha256_actual": null,
+      "whole_wheel_hash_verified": false,
+      "integrity": "Member ZIP CRC checked; every saved file SHA256 computed; full wheel hash separately labeled",
+      "targets": [
+        "windows-x86_64"
+      ],
+      "metadata_license_expression": null,
+      "evidence_files": [
+        {
+          "member": "PySide6/_config.py",
+          "path": "wheels/pyside6_essentials-6.11.2-cp310-abi3-win_amd64.whl/PySide6/_config.py",
+          "sha256": "833e9597f18cf5b9c3b41646e291a84aa2f0382275dcf0e10ee9ddb05117f200",
+          "bytes": 866
+        },
+        {
+          "member": "pyside6_essentials-6.11.2.dist-info/licenses/LicenseRef-Qt-Commercial.txt",
+          "path": "wheels/pyside6_essentials-6.11.2-cp310-abi3-win_amd64.whl/pyside6_essentials-6.11.2.dist-info/licenses/LicenseRef-Qt-Commercial.txt",
+          "sha256": "4f54763ac0fe2abd8f7f8d8fe370a94a08ebf84786aa0b91045bd6628deb08a3",
+          "bytes": 470
+        },
+        {
+          "member": "pyside6_essentials-6.11.2.dist-info/METADATA",
+          "path": "wheels/pyside6_essentials-6.11.2-cp310-abi3-win_amd64.whl/pyside6_essentials-6.11.2.dist-info/METADATA",
+          "sha256": "a9bdd4937ee837eb46e0c38f9c0ab6c59a6f788d711b96b63c726247ca7a2379",
+          "bytes": 3802
+        }
+      ],
+      "metadata_license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+      "license_files": [
+        {
+          "member": "pyside6_essentials-6.11.2.dist-info/licenses/LicenseRef-Qt-Commercial.txt",
+          "path": "wheels/pyside6_essentials-6.11.2-cp310-abi3-win_amd64.whl/pyside6_essentials-6.11.2.dist-info/licenses/LicenseRef-Qt-Commercial.txt",
+          "sha256": "4f54763ac0fe2abd8f7f8d8fe370a94a08ebf84786aa0b91045bd6628deb08a3",
+          "bytes": 470
+        }
+      ],
+      "license_text_note": "Wheel license payload recorded exactly; LGPL/GPL license texts and bundled-component attributions supplied separately from matching6.11.2 official source archives."
+    },
+    {
+      "name": "shiboken6",
+      "version": "6.11.2",
+      "filename": "shiboken6-6.11.2-cp310-abi3-macosx_13_0_universal2.whl",
+      "url": "https://files.pythonhosted.org/packages/47/44/11bf71c36e71936ab4e923e5dd23599dab527c4488b01860b0f689ce9947/shiboken6-6.11.2-cp310-abi3-macosx_13_0_universal2.whl",
+      "bytes": 476674,
+      "wheel_sha256_pypi": "53659683b1f7a08e9f87eff9b1065f1ceb7110cd7a4bc09fdf5efe43d286604d",
+      "wheel_sha256_actual": "53659683b1f7a08e9f87eff9b1065f1ceb7110cd7a4bc09fdf5efe43d286604d",
+      "whole_wheel_hash_verified": true,
+      "integrity": "Member ZIP CRC checked; every saved file SHA256 computed; full wheel hash separately labeled",
+      "targets": [
+        "macos-arm64",
+        "macos-x86_64"
+      ],
+      "metadata_license_expression": null,
+      "evidence_files": [
+        {
+          "member": "shiboken6/_config.py",
+          "path": "wheels/shiboken6-6.11.2-cp310-abi3-macosx_13_0_universal2.whl/shiboken6/_config.py",
+          "sha256": "ae77f1b98fa22f3e1e498f9904dfd5a852b88c5a0a3dc39d6c7cc70fa472b66b",
+          "bytes": 222
+        },
+        {
+          "member": "shiboken6-6.11.2.dist-info/METADATA",
+          "path": "wheels/shiboken6-6.11.2-cp310-abi3-macosx_13_0_universal2.whl/shiboken6-6.11.2.dist-info/METADATA",
+          "sha256": "5b25d571d8ef04593b5eaadd02c3d635fb1fe5ff42de7477e93eb33d61c58708",
+          "bytes": 2422
+        }
+      ],
+      "metadata_license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+      "license_files": [],
+      "license_text_note": "Wheel license payload recorded exactly; LGPL/GPL license texts and bundled-component attributions supplied separately from matching6.11.2 official source archives."
+    },
+    {
+      "name": "shiboken6",
+      "version": "6.11.2",
+      "filename": "shiboken6-6.11.2-cp310-abi3-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/ce/6b/fee1b4814317e4664e318644c9c007676c65a71e5b2b9d3ac4121a94dc0a/shiboken6-6.11.2-cp310-abi3-win_amd64.whl",
+      "bytes": 1226578,
+      "wheel_sha256_pypi": "6ab0eba1c904455df621f9a6df3ca2bb896bab8670572d2bc4e37804ae91f19a",
+      "wheel_sha256_actual": "6ab0eba1c904455df621f9a6df3ca2bb896bab8670572d2bc4e37804ae91f19a",
+      "whole_wheel_hash_verified": true,
+      "integrity": "Member ZIP CRC checked; every saved file SHA256 computed; full wheel hash separately labeled",
+      "targets": [
+        "windows-x86_64"
+      ],
+      "metadata_license_expression": null,
+      "evidence_files": [
+        {
+          "member": "shiboken6/_config.py",
+          "path": "wheels/shiboken6-6.11.2-cp310-abi3-win_amd64.whl/shiboken6/_config.py",
+          "sha256": "1e6467c206c0df20f867a69d006d3921be6a2d31b546c257af2c48fb2b35eedf",
+          "bytes": 193
+        },
+        {
+          "member": "shiboken6-6.11.2.dist-info/licenses/LicenseRef-Qt-Commercial.txt",
+          "path": "wheels/shiboken6-6.11.2-cp310-abi3-win_amd64.whl/shiboken6-6.11.2.dist-info/licenses/LicenseRef-Qt-Commercial.txt",
+          "sha256": "4f54763ac0fe2abd8f7f8d8fe370a94a08ebf84786aa0b91045bd6628deb08a3",
+          "bytes": 470
+        },
+        {
+          "member": "shiboken6-6.11.2.dist-info/METADATA",
+          "path": "wheels/shiboken6-6.11.2-cp310-abi3-win_amd64.whl/shiboken6-6.11.2.dist-info/METADATA",
+          "sha256": "d118511674eb858e7e0666fae0de10ac79ae31800ad1215ad57285953d4ad241",
+          "bytes": 2542
+        }
+      ],
+      "metadata_license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+      "license_files": [
+        {
+          "member": "shiboken6-6.11.2.dist-info/licenses/LicenseRef-Qt-Commercial.txt",
+          "path": "wheels/shiboken6-6.11.2-cp310-abi3-win_amd64.whl/shiboken6-6.11.2.dist-info/licenses/LicenseRef-Qt-Commercial.txt",
+          "sha256": "4f54763ac0fe2abd8f7f8d8fe370a94a08ebf84786aa0b91045bd6628deb08a3",
+          "bytes": 470
+        }
+      ],
+      "license_text_note": "Wheel license payload recorded exactly; LGPL/GPL license texts and bundled-component attributions supplied separately from matching6.11.2 official source archives."
+    }
+  ]
+}

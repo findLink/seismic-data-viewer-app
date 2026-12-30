@@ -1,0 +1,52 @@
+{
+  "scope": "Current macOS prepared environment only; supported wheel resource fingerprints separately verified",
+  "lxml_resources_present": false,
+  "modification_record": {
+    "distribution": "lxml",
+    "excluded_tree": "lxml/isoschematron",
+    "policy_sha256": "38771122a976a7c09091a0d5f985a1c857949e2138f7253153772b4171bc298a",
+    "policy_version": 1,
+    "reason": "Unused ISO Schematron subpackage contains extraction XSL resources identified as unlicensed by upstream LICENSES.txt. Keep etree/XPath/XSLT/SVG features.",
+    "removed_files": {
+      "lxml/isoschematron/__init__.py": "b9ab9ead878a4e55850894aa89e207845e65eab615da6c9e109d0899dd4bcd17",
+      "lxml/isoschematron/resources/rng/iso-schematron.rng": "56c5b13f28b78958890c36e3249c34c169041e42ebcfdce8080f3324ba2bf4de",
+      "lxml/isoschematron/resources/xsl/RNG2Schtrn.xsl": "39b79bb01f16b7e777b8803f539354f394e99d0dcfc4f5f7f1374e02aa2c31a7",
+      "lxml/isoschematron/resources/xsl/XSD2Schtrn.xsl": "430791ac820cfb315c820f7c19703609a59f21b8151345ca11e6127efbfaec0d",
+      "lxml/isoschematron/resources/xsl/iso-schematron-xslt1/iso_abstract_expand.xsl": "c5267f124abf23eeb6669884e40a98607c055bfaa1f39e73b7d578feceeb6e46",
+      "lxml/isoschematron/resources/xsl/iso-schematron-xslt1/iso_dsdl_include.xsl": "c78d9027e771435c1a3f3c9db02a109e9d978f5e72e779d6e373bb06ea034479",
+      "lxml/isoschematron/resources/xsl/iso-schematron-xslt1/iso_schematron_message.xsl": "4ebf419ceea9ce3556c21a897e6d74525bc0cbde4481f482cf688c96b5464fa4",
+      "lxml/isoschematron/resources/xsl/iso-schematron-xslt1/iso_schematron_skeleton_for_xslt1.xsl": "b9ef2affcf17e1efe3b098b3a37d4644d07136177190413d7d8db4a2ad08ab09",
+      "lxml/isoschematron/resources/xsl/iso-schematron-xslt1/iso_svrl_for_xslt1.xsl": "04101db154a2e730337867a9b8dea04b5b1a408343a884d72a99669a3e1d4d68",
+      "lxml/isoschematron/resources/xsl/iso-schematron-xslt1/readme.txt": "3862e216cc2e2c9116e443d828e7a86aeb8224512d55aea3cb3044d4e70923df"
+    },
+    "retained": "lxml.etree, XPath, XSLT and normal XML/SVG functionality",
+    "upstream_version": "6.1.3"
+  },
+  "svg_xml_xslt_regression": "Passed tests.test_viewer.ViewerTests.test_xml_xslt_and_svg_export_after_resource_removal",
+  "static_iconv_evidence": {
+    "platform": "macOS universal2 x86_64/arm64",
+    "otool_dependencies": "libSystem only",
+    "defined_symbols": [
+      "_libiconv",
+      "_libiconv_open",
+      "_libiconv_close",
+      "__libiconv_version"
+    ]
+  },
+  "unused_gpl_qt_evidence": {
+    "modules": [
+      "QtLottie.framework",
+      "QtQmlCompiler.framework",
+      "QtQuickTimeline.framework"
+    ],
+    "qml": "QtQuick/VirtualKeyboard/Components/CharacterPreviewBubble.qml",
+    "spdx": "LicenseRef-Qt-Commercial OR GPL-3.0-only"
+  },
+  "binary_release_clearance": false,
+  "remaining_conditions": [
+    "Provide a compliant source/relink route for static LGPL2.1 iconv inside lxml, or rebuild with a replaceable shared library",
+    "Exclude unused GPL Qt Lottie/QmlCompiler/QuickTimeline/VirtualKeyboard and unneeded QML/tools from the proprietary minimal bundle, or meet their own license duties",
+    "Arrange exact LGPL/MPL/EPL corresponding-source, build/replacement and commercial-distribution obligations plus EULA exceptions",
+    "Audit actual platform native dependency closure and managed Python runtime when creating binary installers"
+  ]
+}

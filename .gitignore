@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+out/
+dist/
+build/
+*.log
+*.npy
+*.npz
+*.sgy
+*.segy
+# Keep reviewed third-party build inputs under release/wheelhouse tracked.

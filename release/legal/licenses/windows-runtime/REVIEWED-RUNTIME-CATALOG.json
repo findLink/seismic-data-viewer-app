@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "catalog_id": "seisgen-windows-x64-cpython31215-qt6112-20261016",
+  "review_date": "2026-10-16",
+  "architecture": "x64",
+  "minimum_windows_version": "10.0.17763",
+  "scope": "Exact reviewed candidate runtime bytes and paths, evaluated only with actual Windows collector source matches and metadata; not a general Microsoft DLL allowlist.",
+  "legal_certification": false,
+  "publisher_visual_studio_entitlement_asserted": false,
+  "assessment_basis": "Conditional downstream redistribution inference: an authorized upstream builder may permit distributors to carry Microsoft Distributable Code as part of its programs. Exact official upstream PBS/PySide6/Shiboken6/NumPy/pandas programs are carried with the viewer; their deliberate CRT deployment plus matching byte provenance supports this route. No independent upstream entitlement certificate, paid publisher Visual Studio purchase, or Microsoft source-code delivery duty is asserted.",
+  "microsoft_references": [
+    "https://visualstudio.microsoft.com/wp-content/uploads/2021/11/Visual-Studio-2022-Community-License-EN.docx",
+    "https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution",
+    "https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files?view=msvc-170",
+    "https://learn.microsoft.com/en-us/cpp/windows/universal-crt-deployment?view=msvc-170"
+  ],
+  "requirements": [
+    "Use exact hash-verified official upstream PBS archive and pinned official wheels; collector source matching is necessary but does not independently authenticate a wheel download.",
+    "Every shipped Microsoft runtime must match both the exact staged catalog path/hash and the reviewed managed-Python or site-packages source path family with identical bytes.",
+    "Retain full actual managed Windows Python LICENSE.txt, original vendor/Microsoft notices, and Microsoft licensing references; no BSD/LGPL relicensing of Microsoft code.",
+    "Distribute release runtime only, with the upstream programs and significant primary viewer functionality; no standalone Microsoft runtime product, debug/nonredist or preview runtime.",
+    "Carry recipient-agreed Microsoft-only protective conditions, preserving applicable-law, third-party-license and LGPL modification/replacement/relinking/debugging exceptions.",
+    "Collect x64 PE architecture, actual Windows file/product versions and Authenticode result. NotSigned is a warning; HashMismatch/NotTrusted or unresolved inspection requires investigation.",
+    "Do not bundle OS UCRT or api-ms-win-crt forwarders for the Windows10+ target. VCRUNTIME/MSVCP are separate and remain app-local as needed.",
+    "Target acceptance, publisher identity/signing, other component obligations and final release approval are outside this assessment."
+  ],
+  "python_license": {
+    "source_relative": "LICENSE.txt",
+    "bytes": 25066,
+    "sha256": "886a0ead2d89030ee62dbff52b04e47ab91998341295bb9c56fb952b4e081c7a",
+    "provenance_url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261003/cpython-3.12.15%2B20261003-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
+    "archive_sha256": "6fba7f2ae506facf41d457ea8293c7497910a675c69a4e954875169410a50402",
+    "includes_exact_cpython_crtlicense_sha256": "3c71b3ae243121f6f227374cd1ef7c59ed07b1969b330d0e947f91a3a1b3fd73"
+  },
+  "required_staged_paths": [
+    "_internal/VCRUNTIME140.dll",
+    "_internal/VCRUNTIME140_1.dll"
+  ],
+  "runtime_files": [
+    {
+      "staged_path": "_internal/numpy.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+      "sha256": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde",
+      "bytes": 575056,
+      "source_kind": "site-packages",
+      "source_relative": "numpy.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+      "upstream_program": "numpy 2.5.4",
+      "review_basis": "Candidate exact staged hash reviewed from CI1 and deliberate upstream Windows wheel deployment; actual same-byte source match in the official locked wheel installation is mandatory.",
+      "provenance_urls": [
+        "https://pypi.org/project/numpy/2.5.4/#files",
+        "https://files.pythonhosted.org/packages/12/33/fefe62073dc8acfd0f2b9ed7c003af2f50aa61555e113e6db02b8f79f145/numpy-2.5.4-cp312-cp312-win_amd64.whl",
+        "https://raw.githubusercontent.com/numpy/numpy/v2.5.4/pyproject.toml",
+        "https://raw.githubusercontent.com/numpy/numpy/v2.5.4/tools/wheels/repair_windows.sh"
+      ],
+      "upstream_wheel_filename": "numpy-2.5.4-cp312-cp312-win_amd64.whl",
+      "upstream_wheel_sha256": "a7b1b6353e36a7e50de2973a38d705c88ee93adcf120673cee7f45a4a3fa223a"
+    },
+    {
+      "staged_path": "_internal/pandas.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+      "sha256": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde",
+      "bytes": 575056,
+      "source_kind": "site-packages",
+      "source_relative": "pandas.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+      "upstream_program": "pandas 3.0.6",
+      "review_basis": "Candidate exact staged hash reviewed from CI1 and deliberate upstream Windows wheel deployment; actual same-byte source match in the official locked wheel installation is mandatory.",
+      "provenance_urls": [
+        "https://pypi.org/project/pandas/3.0.6/#files",
+        "https://files.pythonhosted.org/packages/bd/2a/14b3b17cd75cef4a1ee1af4234eb41cc1afe4103b98c2d80e8916abfd42b/pandas-3.0.6-cp312-cp312-win_amd64.whl",
+        "https://raw.githubusercontent.com/pandas-dev/pandas/v3.0.6/.github/workflows/wheels.yml",
+        "https://raw.githubusercontent.com/pypa/cibuildwheel/v4.2.0/cibuildwheel/resources/defaults.toml"
+      ],
+      "upstream_wheel_filename": "pandas-3.0.6-cp312-cp312-win_amd64.whl",
+      "upstream_wheel_sha256": "3ef908d28590b3f42d7070e7ad8f9b34b442b260b7f3c1afb57e0040c58cdb1b"
+    },
+    {
+      "staged_path": "_internal/PySide6/MSVCP140.dll",
+      "sha256": "4c667b706893593812cd111b369ba6a77f54d1f1b1ae87cf3bf37692663cfba2",
+      "bytes": 549176,
+      "source_kind": "site-packages",
+      "source_relative": "PySide6/MSVCP140.dll",
+      "upstream_program": "pyside6-essentials 6.11.2",
+      "review_basis": "Candidate exact staged hash reviewed from CI1 and deliberate upstream Windows wheel deployment; actual same-byte source match in the official locked wheel installation is mandatory.",
+      "upstream_wheel_sha256": "c8a29def77032773a30879f7f24415b5395ad08592d147c170824ef4c735dfc1",
+      "provenance_urls": [
+        "https://pypi.org/project/pyside6-essentials/6.11.2/#files",
+        "https://files.pythonhosted.org/packages/dc/09/d2662684aee4d3f027ff9b1e965f22301bc28ffc5b7f167658508e4475dc/pyside6_essentials-6.11.2-cp310-abi3-win_amd64.whl",
+        "https://raw.githubusercontent.com/pyside/pyside-setup/v6.11.2/build_scripts/platforms/windows_desktop.py"
+      ]
+    },
+    {
+      "staged_path": "_internal/PySide6/MSVCP140_1.dll",
+      "sha256": "d419d24b0a76366f5c9d908b0e45fe70e9e9154bb8ad5f3de42070f2337f857b",
+      "bytes": 27448,
+      "source_kind": "site-packages",
+      "source_relative": "PySide6/MSVCP140_1.dll",
+      "upstream_program": "pyside6-essentials 6.11.2",
+      "review_basis": "Candidate exact staged hash reviewed from CI1 and deliberate upstream Windows wheel deployment; actual same-byte source match in the official locked wheel installation is mandatory.",
+      "upstream_wheel_sha256": "c8a29def77032773a30879f7f24415b5395ad08592d147c170824ef4c735dfc1",
+      "provenance_urls": [
+        "https://pypi.org/project/pyside6-essentials/6.11.2/#files",
+        "https://files.pythonhosted.org/packages/dc/09/d2662684aee4d3f027ff9b1e965f22301bc28ffc5b7f167658508e4475dc/pyside6_essentials-6.11.2-cp310-abi3-win_amd64.whl",
+        "https://raw.githubusercontent.com/pyside/pyside-setup/v6.11.2/build_scripts/platforms/windows_desktop.py"
+      ]
+    },
+    {
+      "staged_path": "_internal/PySide6/MSVCP140_2.dll",
+      "sha256": "89917964abb6ca16a260cab258e180c3abc239b5af00eed659d0edf0efdd339c",
+      "bytes": 271672,
+      "source_kind": "site-packages",
+      "source_relative": "PySide6/MSVCP140_2.dll",
+      "upstream_program": "pyside6-essentials 6.11.2",
+      "review_basis": "Candidate exact staged hash reviewed from CI1 and deliberate upstream Windows wheel deployment; actual same-byte source match in the official locked wheel installation is mandatory.",
+      "upstream_wheel_sha256": "c8a29def77032773a30879f7f24415b5395ad08592d147c170824ef4c735dfc1",
+      "provenance_urls": [
+        "https://pypi.org/project/pyside6-essentials/6.11.2/#files",
+        "https://files.pythonhosted.org/packages/dc/09/d2662684aee4d3f027ff9b1e965f22301bc28ffc5b7f167658508e4475dc/pyside6_essentials-6.11.2-cp310-abi3-win_amd64.whl",
+        "https://raw.githubusercontent.com/pyside/pyside-setup/v6.11.2/build_scripts/platforms/windows_desktop.py"
+      ]
+    },
+    {
+      "staged_path": "_internal/PySide6/VCRUNTIME140.dll",
+      "sha256": "f893ae75a1a24eea174d982f94bc80ce2448201eaa919a73c0653a5657685de4",
+      "bytes": 116024,
+      "source_kind": "site-packages",
+      "source_relative": "PySide6/VCRUNTIME140.dll",
+      "upstream_program": "pyside6-essentials 6.11.2",
+      "review_basis": "Candidate exact staged hash reviewed from CI1 and deliberate upstream Windows wheel deployment; actual same-byte source match in the official locked wheel installation is mandatory.",
+      "upstream_wheel_sha256": "c8a29def77032773a30879f7f24415b5395ad08592d147c170824ef4c735dfc1",
+      "provenance_urls": [
+        "https://pypi.org/project/pyside6-essentials/6.11.2/#files",
+        "https://files.pythonhosted.org/packages/dc/09/d2662684aee4d3f027ff9b1e965f22301bc28ffc5b7f167658508e4475dc/pyside6_essentials-6.11.2-cp310-abi3-win_amd64.whl",
+        "https://raw.githubusercontent.com/pyside/pyside-setup/v6.11.2/build_scripts/platforms/windows_desktop.py"
+      ]
+    },
+    {
+      "staged_path": "_internal/PySide6/VCRUNTIME140_1.dll",
+      "sha256": "48aa2783793ea18ab3c2c71d420d4fff9814e662a1ff810053c6e5250061a716",
+      "bytes": 41272,
+      "source_kind": "site-packages",
+      "source_relative": "PySide6/VCRUNTIME140_1.dll",
+      "upstream_program": "pyside6-essentials 6.11.2",
+      "review_basis": "Candidate exact staged hash reviewed from CI1 and deliberate upstream Windows wheel deployment; actual same-byte source match in the official locked wheel installation is mandatory.",
+      "upstream_wheel_sha256": "c8a29def77032773a30879f7f24415b5395ad08592d147c170824ef4c735dfc1",
+      "provenance_urls": [
+        "https://pypi.org/project/pyside6-essentials/6.11.2/#files",
+        "https://files.pythonhosted.org/packages/dc/09/d2662684aee4d3f027ff9b1e965f22301bc28ffc5b7f167658508e4475dc/pyside6_essentials-6.11.2-cp310-abi3-win_amd64.whl",
+        "https://raw.githubusercontent.com/pyside/pyside-setup/v6.11.2/build_scripts/platforms/windows_desktop.py"
+      ]
+    },
+    {
+      "staged_path": "_internal/shiboken6/MSVCP140.dll",
+      "sha256": "fd4a8c046fa3fea9ca6132f50cf8a56cf1e783b2d3093ba5c85fa063bc6b3845",
+      "bytes": 549176,
+      "source_kind": "site-packages",
+      "source_relative": "shiboken6/MSVCP140.dll",
+      "upstream_program": "shiboken6 6.11.2",
+      "review_basis": "Candidate exact staged hash reviewed from CI1 and deliberate upstream Windows wheel deployment; actual same-byte source match in the official locked wheel installation is mandatory.",
+      "upstream_wheel_sha256": "6ab0eba1c904455df621f9a6df3ca2bb896bab8670572d2bc4e37804ae91f19a",
+      "provenance_urls": [
+        "https://pypi.org/project/shiboken6/6.11.2/#files",
+        "https://files.pythonhosted.org/packages/ce/6b/fee1b4814317e4664e318644c9c007676c65a71e5b2b9d3ac4121a94dc0a/shiboken6-6.11.2-cp310-abi3-win_amd64.whl",
+        "https://raw.githubusercontent.com/pyside/pyside-setup/v6.11.2/build_scripts/platforms/windows_desktop.py"
+      ]
+    },
+    {
+      "staged_path": "_internal/shiboken6/VCRUNTIME140.dll",
+      "sha256": "de617641d82eac15595d2e39394163ac33e49bb032cf2c2ea0044ed39d3675e9",
+      "bytes": 116024,
+      "source_kind": "site-packages",
+      "source_relative": "shiboken6/VCRUNTIME140.dll",
+      "upstream_program": "shiboken6 6.11.2",
+      "review_basis": "Candidate exact staged hash reviewed from CI1 and deliberate upstream Windows wheel deployment; actual same-byte source match in the official locked wheel installation is mandatory.",
+      "upstream_wheel_sha256": "6ab0eba1c904455df621f9a6df3ca2bb896bab8670572d2bc4e37804ae91f19a",
+      "provenance_urls": [
+        "https://pypi.org/project/shiboken6/6.11.2/#files",
+        "https://files.pythonhosted.org/packages/ce/6b/fee1b4814317e4664e318644c9c007676c65a71e5b2b9d3ac4121a94dc0a/shiboken6-6.11.2-cp310-abi3-win_amd64.whl",
+        "https://raw.githubusercontent.com/pyside/pyside-setup/v6.11.2/build_scripts/platforms/windows_desktop.py"
+      ]
+    },
+    {
+      "staged_path": "_internal/shiboken6/VCRUNTIME140_1.dll",
+      "sha256": "fa577d54bd10a91e52472da784a619da6cf241af45f0a0c48b27e91fa0fe6104",
+      "bytes": 41272,
+      "source_kind": "site-packages",
+      "source_relative": "shiboken6/VCRUNTIME140_1.dll",
+      "upstream_program": "shiboken6 6.11.2",
+      "review_basis": "Candidate exact staged hash reviewed from CI1 and deliberate upstream Windows wheel deployment; actual same-byte source match in the official locked wheel installation is mandatory.",
+      "upstream_wheel_sha256": "6ab0eba1c904455df621f9a6df3ca2bb896bab8670572d2bc4e37804ae91f19a",
+      "provenance_urls": [
+        "https://pypi.org/project/shiboken6/6.11.2/#files",
+        "https://files.pythonhosted.org/packages/ce/6b/fee1b4814317e4664e318644c9c007676c65a71e5b2b9d3ac4121a94dc0a/shiboken6-6.11.2-cp310-abi3-win_amd64.whl",
+        "https://raw.githubusercontent.com/pyside/pyside-setup/v6.11.2/build_scripts/platforms/windows_desktop.py"
+      ]
+    },
+    {
+      "staged_path": "_internal/VCRUNTIME140.dll",
+      "sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+      "bytes": 124544,
+      "source_kind": "managed-python",
+      "source_relative": "vcruntime140.dll",
+      "file_version": "14.44.35211.0",
+      "upstream_program": "CPython 3.12.15 / PBS 20261003",
+      "review_basis": "Exact digest-verified official upstream runtime member and CI1 staged hash match; final source match required.",
+      "provenance_urls": [
+        "https://github.com/astral-sh/python-build-standalone/releases/download/20261003/cpython-3.12.15%2B20261003-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
+        "https://raw.githubusercontent.com/python/cpython/v3.12.15/PC/crtlicense.txt"
+      ]
+    },
+    {
+      "staged_path": "_internal/VCRUNTIME140_1.dll",
+      "sha256": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f",
+      "bytes": 49792,
+      "source_kind": "managed-python",
+      "source_relative": "vcruntime140_1.dll",
+      "file_version": "14.44.35211.0",
+      "upstream_program": "CPython 3.12.15 / PBS 20261003",
+      "review_basis": "Exact digest-verified official upstream runtime member and CI1 staged hash match; final source match required.",
+      "provenance_urls": [
+        "https://github.com/astral-sh/python-build-standalone/releases/download/20261003/cpython-3.12.15%2B20261003-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
+        "https://raw.githubusercontent.com/python/cpython/v3.12.15/PC/crtlicense.txt"
+      ]
+    }
+  ]
+}

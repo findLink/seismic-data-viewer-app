@@ -1,0 +1,160 @@
+Seismic Data Viewer — native installer third-party notices
+Notice version: 2026-10-15
+
+SCOPE AND FINAL-ARTIFACT INVENTORY
+
+This notice accompanies a native, bundled application, rather than the earlier
+source-only bootstrap ZIP. This build baseline is CPython 3.12.15, napari 0.9.2,
+PySide6 Essentials 6.11.2 and Shiboken6 6.11.2. The precise components, versions,
+platforms, file paths and modifications in a delivered build are determined by
+its final-artifact manifest and corresponding source index. That inventory must
+be generated/reconciled against the actual frozen payload, including native
+libraries, Qt plug-ins, fonts and copied data. A dependency lock or an inventory
+of every file in an upstream wheel is not by itself the final binary inventory.
+
+This native release uses Qt/PySide/Shiboken 6.11.2, separately from the legacy
+source launcher and its 6.12.0 audit. Exact 6.11.2 wheel metadata and available
+license files, plus matching source license texts/component attributions, are
+retained in licenses/qt-6.11.2 with hashed provenance manifests. A 6.12 notice
+is not treated as evidence for a 6.11.2 binary. The Mac native installer targets
+macOS 15.0 or later, based on the highest actual Mach-O minimum across its
+native payload, rather than a wheel filename or package configuration label.
+
+Original copyrights, license texts, warranty disclaimers and applicable NOTICE
+files are retained in the accompanying licenses/ directory. This notice is an
+entry point and does not replace those originals. The proprietary application
+terms do not relicense these components or narrow their permissions. No
+third-party author/project is represented as endorsing Seismic Data Viewer.
+
+For Windows, this notice and licenses/ are installed under _internal/legal/
+beside the application's executable directory. The installer supplies Start
+Menu shortcuts to these materials. Windows wheel notices use short filenames
+to avoid installer path limits. licenses/wheels/INDEX.json maps every unchanged
+original file to its installed name, package, original path, size and SHA-256.
+For a macOS build, consult its final manifest
+for the Resources/legal location. A matching offline source archive named
+Seismic-Data-Viewer-<AppVersion>-third-party-sources.tar.gz is delivered alongside
+each distributable installer; keep them together. The installed
+source-manifest.json records source filenames, SHA-256 checksums and upstream
+provenance. SOURCE-BUILD-INSTRUCTIONS.txt provides the accompanying rebuild,
+patch and installation information. An upstream website link alone is not the
+distributor's source delivery.
+
+PYTHON, NAPARI AND PERMISSIVE COMPONENTS
+
+Python is distributed under its applicable PSF/Python license and included
+component notices. napari and the permissively licensed Python dependencies
+retain their individual BSD, MIT, Apache, ISC or other terms. Apache NOTICE
+files and component-specific attributions remain applicable where present.
+The final inventory identifies what this build actually contains.
+
+QT, PYSIDE6 AND SHIBOKEN6
+
+The application uses PySide6/Shiboken6 and eligible Qt libraries under the
+LGPLv3 option. Full LGPLv3 and GPLv3 texts are included with their original
+notices in licenses/. The library and its use are covered by the applicable
+LGPL; the independent proprietary application is licensed under its own terms.
+
+You may modify or replace the LGPL-covered library portions and reverse engineer
+the combined application for debugging those modifications. You may recombine
+or relink with modified, interface-compatible libraries and install and run the
+result. No application license condition removes those rights. See
+THIRD-PARTY-LIBRARY-REPLACEMENT.txt for the intended Windows onedir replacement
+route and the build-specific installation information/source index for exact
+files and build commands. Full corresponding library source, changes and
+required build materials accompany a distributable build through its matching
+source package; inspect that package's inventory rather than assuming it
+covers another build.
+
+Qt modules, tools and embedded native components do not all share one license.
+The proprietary Widgets build profile excludes unused GPL-only Qt modules,
+QML content and development tools rather than treating the entire Essentials
+wheel as LGPL. The final manifest must establish what was actually shipped.
+The inclusion of a GPL text required by LGPLv3 does not elect GPL for the
+proprietary application. A matching source package may contain optional
+upstream modules not compiled or installed in the runtime; their original
+source licenses remain in force.
+
+MPL, EPL AND NATIVE SUBCOMPONENTS
+
+Where present, MPL-covered files, including applicable certifi/tqdm portions
+and bundled ZeroMQ, retain their MPL notices and source requirements. debugpy
+may contain independently licensed PyDev.Debugger material under EPL-1.0 and
+other terms; its own ThirdPartyNotices.txt must be retained. Commercial
+distribution requirements of the applicable EPL also remain in force. A broad
+MIT label for a containing Python wheel does not replace these notices.
+
+NumPy/SciPy wheels may contain OpenBLAS, LAPACK, GCC/Fortran runtime libraries
+or other native components with independent licenses and notices. Preserve any
+applicable GCC Runtime Library Exception with its underlying license. The
+runtime exception is relevant to use by an independent proprietary application;
+the license of each actual binary still controls.
+
+lxml and any embedded XML/XSLT/iconv libraries retain their independent terms.
+The reviewed build profile excludes the unused lxml isoschematron resources;
+that removal does not remove obligations for a native component still linked
+inside lxml. In particular, an LGPL iconv statically linked into a shipped
+extension needs its applicable corresponding source and relinking materials,
+or a compliant build with replaceable shared libraries. A dynamically loaded
+Python extension is not evidence that all code inside it is dynamically linked.
+
+FONTS AND FREETYPE
+
+The FreeType License (FTL) option is selected for each identified FreeType copy
+where upstream offers it. Required credits for the identified baseline copies:
+
+  freetype-py's FreeType 2.13.2:
+  Portions of this software are copyright © 2023 The FreeType Project
+  (https://freetype.org). All rights reserved.
+
+  Pillow's Windows FreeType 2.14.3:
+  Portions of this software are copyright © 2026 The FreeType Project
+  (https://freetype.org). All rights reserved.
+
+  Qt 6.11.2's bundled FreeType source option (2.14.3):
+  Portions of this software are copyright © 2026 The FreeType Project
+  (https://freetype.org). All rights reserved.
+  Matching Qt component copyrights and full FTL text are retained under
+  licenses/qt-6.11.2/upstream/qtbase/src/3rdparty/freetype/.
+
+Preserve each original copyright notice and FTL text in licenses/. More than
+one native library may contain FreeType, with differing versions/years; the
+final-artifact manifest must identify and credit any additional or different
+copy. The credits above do not establish every platform's native closure.
+
+napari-resources fonts retain their individual OFL notices where applicable.
+Vispy's Open Sans has its own embedded Apache-2.0 attribution, including Google
+Corporation 2010–2011 and Ascender Corporation. Font permissions and naming
+conditions remain independent of the application's terms. Original font
+license/attribution records are retained with the collected notices.
+
+INSTALLER AND BUILD TOOLS
+
+The Windows installer uses the Inno Setup engine by Jordan Russell and
+contributors. Its built-in copyright notices and website addresses are
+preserved. PyInstaller's bootloader has its own license and exception; retain
+the exact build tool's applicable license/exception in the build's notice set.
+This statement does not imply that optional builder tools or all build-time
+dependencies are included in the installed runtime.
+
+DISTRIBUTION STATUS
+
+This notice describes rights, required accompanying materials and the reviewed
+build profile. It is not legal certification or proof that a particular build
+contains every required source/build file. The final-artifact manifest, source
+index and recorded native tests provide build-specific evidence. Exact-source,
+provenance or relinking gaps must be resolved before the affected binaries are
+conveyed to recipients. A local unshared build may be used to complete packaging
+and native validation while these release checks remain incomplete.
+
+PRIMARY REFERENCES
+
+Qt: https://www.qt.io/development/open-source-lgpl-obligations
+Qt component licensing: https://doc.qt.io/qt-6/licensing.html
+LGPLv3: https://www.gnu.org/licenses/lgpl-3.0.html
+LGPLv2.1: https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
+MPL: https://www.mozilla.org/MPL/2.0/
+EPL-1.0: https://www.eclipse.org/legal/epl/epl-v10.html
+Inno Setup: https://jrsoftware.org/files/is/license.txt
+FreeType 2.13.2: https://gitlab.com/freetype/freetype/-/raw/VER-2-13-2/README
+FreeType 2.14.3: https://gitlab.com/freetype/freetype/-/raw/VER-2-14-3/README

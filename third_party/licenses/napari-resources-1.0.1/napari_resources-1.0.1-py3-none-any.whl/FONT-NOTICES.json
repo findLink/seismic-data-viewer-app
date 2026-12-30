@@ -1,0 +1,61 @@
+[
+  {
+    "font": "napari_resources/resources/fonts/Alata/Alata-Regular.ttf",
+    "notices": [
+      {
+        "name_id": 0,
+        "text": "Copyright 2019 The Alata Project Authors (https://github.com/SorkinType/Alata)"
+      },
+      {
+        "name_id": 8,
+        "text": "Spyros Zevelakis"
+      },
+      {
+        "name_id": 9,
+        "text": "Spyros Zevelakis, Eben Sorkin"
+      },
+      {
+        "name_id": 13,
+        "text": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org"
+      },
+      {
+        "name_id": 14,
+        "text": "https://openfontlicense.org"
+      }
+    ]
+  },
+  {
+    "font": "napari_resources/resources/fonts/AlataPlus/AlataPlus-Regular.ttf",
+    "notices": [
+      {
+        "name_id": 0,
+        "text": "Copyright 2016 The M+ Project Authors."
+      },
+      {
+        "name_id": 13,
+        "text": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL"
+      },
+      {
+        "name_id": 14,
+        "text": "http://scripts.sil.org/OFL"
+      }
+    ]
+  },
+  {
+    "font": "napari_resources/resources/fonts/M_PLUS_1p/MPLUS1p-Regular.ttf",
+    "notices": [
+      {
+        "name_id": 0,
+        "text": "Copyright 2016 The M+ Project Authors."
+      },
+      {
+        "name_id": 13,
+        "text": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL"
+      },
+      {
+        "name_id": 14,
+        "text": "http://scripts.sil.org/OFL"
+      }
+    ]
+  }
+]

@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "artifacts": [
+    {
+      "name": "python-runtime-BUILD",
+      "version": "20261003",
+      "path": "evidence/BUILD",
+      "url": "local:python-runtime/BUILD",
+      "sha256": "f8f414d20c126ae9256dba72d8d31f2690718c2310817a8740ea25b4d230db8e",
+      "bytes": 8,
+      "scope": "build-evidence; exact local transformation/configuration, not proprietary application source"
+    },
+    {
+      "name": "python-runtime-LICENSE.txt",
+      "version": "20261003",
+      "path": "evidence/LICENSE.txt",
+      "url": "local:python-runtime/lib/python3.12/LICENSE.txt",
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+      "bytes": 13936,
+      "scope": "build-evidence; exact local transformation/configuration, not proprietary application source"
+    },
+    {
+      "name": "python-runtime-_sysconfigdata__darwin_darwin.py",
+      "version": "20261003",
+      "path": "evidence/_sysconfigdata__darwin_darwin.py",
+      "url": "local:python-runtime/lib/python3.12/_sysconfigdata__darwin_darwin.py",
+      "sha256": "dec76d8f4a8818cc83c16f0df04771a06777812f0395799f6fb4efaa9b6a5bba",
+      "bytes": 50893,
+      "scope": "build-evidence; exact local transformation/configuration, not proprietary application source"
+    },
+    {
+      "name": "napari-resources-transformation",
+      "version": "1.0.1+seisgen.1",
+      "path": "evidence/runtime_resources.py",
+      "url": "local:scripts/release/runtime_resources.py",
+      "sha256": "dc05a6172c849be01c3ec65d0413594344290459ce3d38ba4e5f79d9cb9eb63b",
+      "bytes": 3246,
+      "scope": "build-evidence; exact local transformation/configuration, not proprietary application source"
+    },
+    {
+      "name": "publicsuffix-list",
+      "version": "e452c7058d6946bd76952b128c12f5ce87a5acb8",
+      "path": "native/publicsuffix-list-e452c7058d6946bd76952b128c12f5ce87a5acb8.tar.gz",
+      "url": "https://codeload.github.com/publicsuffix/list/tar.gz/e452c7058d6946bd76952b128c12f5ce87a5acb8",
+      "sha256": "896888c7a1531d1a5d84cb1632a70a8d5325699d8f59fec4a6be882d05f25bad",
+      "bytes": 302452,
+      "scope": "MPL-2.0 preferred Public Suffix List source at commit identified by QtBase6.11.2 libpsl/qt_attribution.json; Qt generator and patch are in qtbase"
+    },
+    {
+      "name": "pyside-setup",
+      "version": "6.11.2",
+      "path": "native/pyside-setup-everywhere-src-6.11.2.tar.xz",
+      "url": "https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.11.2-src/pyside-setup-everywhere-src-6.11.2.tar.xz",
+      "sha256": "cba47efbaad1bedd529725cbc14e21f156c7a19366f07b3edfbb076ffd7afdf8",
+      "bytes": 18053248,
+      "scope": "LGPL native installer PySide6 Essentials/Shiboken6 6.11.2, build_scripts/CMake source; overrides legacy launcher inventory6.12.0 only for native release"
+    },
+    {
+      "name": "qtbase",
+      "version": "6.11.2",
+      "path": "native/qtbase-everywhere-src-6.11.2.tar.xz",
+      "url": "https://download.qt.io/official_releases/qt/6.11/6.11.2/submodules/qtbase-everywhere-src-6.11.2.tar.xz",
+      "sha256": "5b2e00eccaf5a4d8c14134ffa0ea8dfd0a35ae1ffc7f8d87fa4305a1ed23cf22",
+      "bytes": 50582668,
+      "scope": "LGPL native installer Qt6.11.2 Core/Gui/Widgets/DBus/OpenGL/OpenGLWidgets/PrintSupport/Test and bundled source; legacy launcher6.12.0 excluded"
+    },
+    {
+      "name": "qtsvg",
+      "version": "6.11.2",
+      "path": "native/qtsvg-everywhere-src-6.11.2.tar.xz",
+      "url": "https://download.qt.io/official_releases/qt/6.11/6.11.2/submodules/qtsvg-everywhere-src-6.11.2.tar.xz",
+      "sha256": "d594337feca84c26fb67fe87b85e6a5c12fda404b611d905f9d138210c311876",
+      "bytes": 2341860,
+      "scope": "LGPL native installer Qt6.11.2 Svg/SvgWidgets and bundled source; legacy launcher6.12.0 excluded"
+    },
+    {
+      "name": "libzmq",
+      "version": "4.3.5",
+      "path": "native/zeromq-4.3.5.tar.gz",
+      "url": "https://github.com/zeromq/libzmq/releases/download/v4.3.5/zeromq-4.3.5.tar.gz",
+      "sha256": "6653ef5910f17954861fe72332e68b03ca6e4d9c7160eb3a8de5a5a913bfab43",
+      "bytes": 2530237,
+      "scope": "MPL-2.0 ZeroMQ bundled in pyzmq 27.2.0; build recipe is in pyzmq sdist"
+    },
+    {
+      "name": "certifi",
+      "version": "2026.7.22",
+      "path": "python/certifi-2026.7.22.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/a3/c2/24167ea9858356b47a87a50d39908bfdb72ceeefe0041586e704e5376b3a/certifi-2026.7.22.tar.gz",
+      "sha256": "741e2c3b351ddf169a738da9f2c048608ff7f2c5cc02f1ebc6b118bb090d5d55",
+      "bytes": 138112,
+      "scope": "Python sdist; MPL-covered package source"
+    },
+    {
+      "name": "debugpy",
+      "version": "1.8.22",
+      "path": "python/debugpy-1.8.22.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/44/9d/3cb6693342acf96802dba89934a5b8da43c201d764ebd1f2c0514a3d42bd/debugpy-1.8.22.tar.gz",
+      "sha256": "e489c7268e1c7b41e13b438d9c533d2a7af73fb59bf8cd30fead8286c1c39c4e",
+      "bytes": 1710877,
+      "scope": "Python sdist; includes vendored PyDev.Debugger EPL source and notices"
+    },
+    {
+      "name": "napari-resources",
+      "version": "1.0.1",
+      "path": "python/napari_resources-1.0.1.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/6b/7f/f84883d292a80a6c83d560300e2ae2a4cca613f80d61fb67061e0f0c07be/napari_resources-1.0.1.tar.gz",
+      "sha256": "78985f16dee0732ecf344430aa594eb77fe778e1ea63e7c24b33b016b5e6e858",
+      "bytes": 2367206,
+      "scope": "Python sdist"
+    },
+    {
+      "name": "pyinstaller",
+      "version": "6.22.3",
+      "path": "python/pyinstaller-6.22.3.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/63/41/f90302845945abd4ed647933ff5ee7c6ac93983187be67f897b6cb613331/pyinstaller-6.22.3.tar.gz",
+      "sha256": "05eb2f5615503e72939a7224d68b4aff572c6b0438ee4a17d0a4b481f399362d",
+      "bytes": 4437180,
+      "scope": "Build tool GPL-2.0-or-later with PyInstaller bootloader exception; source includes bootloader and license"
+    },
+    {
+      "name": "pyzmq",
+      "version": "27.2.0",
+      "path": "python/pyzmq-27.2.0.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/e7/8d/5b3d5631c2f4b4b8862f64cd0c9eb777b5710eeb5125b4be8dd0a200a4c0/pyzmq-27.2.0.tar.gz",
+      "sha256": "54d4259d1bfae24ecdb5ca79f7acc2eac6c286a02d6a0ae617797cb45f0726d3",
+      "bytes": 292316,
+      "scope": "Python sdist; includes libzmq/libsodium wheel build recipes (native source separate)"
+    },
+    {
+      "name": "tqdm",
+      "version": "4.70.1",
+      "path": "python/tqdm-4.70.1.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/0d/ea/b2a5bd54b28a324dae8211928b2d730b6547500342c7e6c6dea08bd0a485/tqdm-4.70.1.tar.gz",
+      "sha256": "cefd0eca11b2a37a3aee776544d4f4ae913f02688135b5556b8788dfa474afc4",
+      "bytes": 171846,
+      "scope": "Python sdist; MPL-covered package source"
+    }
+  ],
+  "unresolved": [
+    {
+      "name": "libsodium",
+      "version": "1.0.22-stable",
+      "severity": "information",
+      "reason": "ISC source is optional; pyzmq uses a rolling stable URL, so this pinned snapshot is not proof of the wheel's exact libsodium commit; retain the actual binary's ISC notice"
+    }
+  ],
+  "scope": "Applicable copyleft corresponding source plus selected build material; permissive notices accompany binaries",
+  "optional_source_archives_not_bundled": 104,
+  "target_review": {
+    "platform": "macos-arm64",
+    "passed": true,
+    "versions": {
+      "certifi": "2026.7.22",
+      "tqdm": "4.70.1",
+      "debugpy": "1.8.22",
+      "pyzmq": "27.2.0",
+      "qtbase": "6.11.2",
+      "qtsvg": "6.11.2",
+      "pyside-setup": "6.11.2",
+      "libzmq": "4.3.5"
+    },
+    "source_module_profile": "QtBase + QtSvg; all other Qt libraries/plugins excluded by final audit",
+    "qt_modifications": "No source edits; PyInstaller install-name/rpath relocation, architecture selection and signing",
+    "replacement": "External dynamic libraries and Python portions; instructions include interface-compatible replacement",
+    "limitations": "Source-material engineering review; target installation/GPU acceptance and trusted signing tracked separately"
+  }
+}

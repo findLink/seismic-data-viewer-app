@@ -1,0 +1,369 @@
+Seismic Data Viewer — third-party source, reconstruction and library replacement
+Evidence date: 2026-10-16
+
+SCOPE AND ENGINEERING BASIS
+
+The matching third-party source archive delivers the applicable LGPL/MPL/EPL
+library sources and selected build material. It is a separate offline download
+that accompanies the installer. Its source-manifest.json is the authoritative
+list of files actually delivered, with SHA-256, size, version and origin. The
+larger collection retained by the publisher contains additional permissive
+sources; those optional archives are not all included in the delivery archive.
+Original third-party terms apply to their own files. This document does not
+license the independent application source under an open-source license.
+The publisher permits copying, modification, execution and redistribution of
+these build/install instructions and code examples for use with the accompanying
+third-party components, without requiring publisher approval.
+
+This build uses the suitable shared-library mechanism in LGPLv3 section 4d1.
+Recipients may replace covered library code with modified, interface-compatible
+versions and run the result. Full library source and the build/install route
+are provided. Matching a publisher's binary hash, timestamp, code signature,
+optimizer output or build machine is not a condition of replacement. LGPLv3
+section 4 and GPLv3 section 1 do not prescribe byte-identical builds. Necessary
+library source changes and build/install scripts still have to be supplied;
+an omitted actual patch is not excused by that distinction.
+
+This native installer source profile is separate from the unchanged legacy
+source-launcher profile, whose Qt/PySide/Shiboken versions remain 6.12.0. No
+6.12 source or notice is asserted to cover a 6.11.2 binary.
+
+The sources supplied for QtBase, QtSvg, PySide6 and Shiboken6 are their official
+6.11.2 release archives. The application publisher has made no source changes
+to these libraries. Known local binary changes are PyInstaller 6.22.3 relocation
+of Mach-O dependency names/RPATHs and signing for the installed bundle layout.
+The corresponding PyInstaller source, including its macOS dependency handling,
+is supplied. A downstream source patch discovered in a particular replacement
+or later build must be included with that build; this statement is not an
+assertion that arbitrary third-party binaries have verified provenance.
+
+The collected official release source, upstream build scripts, recorded runtime
+configuration and the relocation instructions below establish the engineering
+source route for this release. A complete original vendor CMake cache or a
+byte-for-byte rebuild is not claimed. The practical replacement smoke test,
+final native inventory, license notices and target acceptance remain separate
+release evidence. Windows instructions are a native-build procedure; they are
+not a claim that a Windows build/test was performed on the Mac build machine.
+
+SOURCE MAP AND OBSERVED CONFIGURATION
+
+Set SRC_PACK to the extracted delivery directory containing native/, python/
+and evidence/. Verify its files against its matching source-manifest.json before
+building. Use the delivered archives as the starting point; preserve their
+copyright, license and change notices in any modified source distribution.
+
+QtBase 6.11.2:
+  native/qtbase-everywhere-src-6.11.2.tar.xz
+  Provides Core, Gui, Widgets, OpenGL, OpenGLWidgets, PrintSupport, Test and DBus,
+  plus the corresponding base platform/image/style plug-in sources.
+QtSvg 6.11.2:
+  native/qtsvg-everywhere-src-6.11.2.tar.xz
+  Provides Svg, SvgWidgets and the SVG image/icon plug-ins.
+PySide6 and Shiboken6 6.11.2:
+  native/pyside-setup-everywhere-src-6.11.2.tar.xz
+  Provides sources/pyside6, sources/shiboken6, build_scripts and setup.py.
+
+The narrow deployment module set is:
+  Core,Gui,Widgets,OpenGL,OpenGLWidgets,Svg,SvgWidgets,PrintSupport,Test,DBus
+No other Qt module is authorized by this deployment profile. Building extra
+QtBase tools or libraries for development does not mean they are shipped.
+
+Observed on the Mac arm64 build runtime:
+  Qt: 6.11.2, arm64-little_endian-lp64, shared (dynamic), release
+  Qt compiler: Apple LLVM 16.0.0 (clang-1600.0.26.3)
+  PySide6/Shiboken6: 6.11.2; library ABI 6.11; Python limited API
+  PySide build date: 2026-08-14; package/config metadata declares macOS 13
+  Actual binding Mach-O minimum: macOS 15.0 on both arm64 and x86_64
+  Native installer minimum: macOS 15.0, using the highest actual native minimum
+  Python runtime: CPython 3.12.15, python-build-standalone BUILD 20261003
+  QLibraryInfo build reports limited-API runtime 3.12.15, built with 3.13.7.
+The declared package/config target does not override actual Mach-O load commands.
+The replacement may use a compatible limited-API build with CPython 3.12;
+the historical vendor build interpreter is not itself an ABI requirement.
+
+MAC QT AND PYSIDE RECONSTRUCTION
+
+Use a native arm64 Mac, a supported Xcode/SDK C++ toolchain, CMake, Ninja,
+CPython 3.12 development headers, setuptools/wheel/packaging and libclang.
+Qt for Python 6.11 accepts libclang 16–22 and recommends 18 or newer. Obtain
+these general-purpose build prerequisites separately if absent. An offline
+build needs them staged locally; the installed application does not need them.
+The commands below are a release/shared compatible reconstruction procedure,
+not a claim that a full Qt/PySide compilation was executed during packaging.
+
+  export SRC_PACK="/absolute/path/to/third-party-sources"
+  export WORK="$PWD/seisgen-library-build"
+  export QT_PREFIX="$WORK/qt-6.11.2"
+  mkdir -p "$WORK/src" "$WORK/build-qtbase" "$WORK/build-qtsvg"
+  tar -xJf "$SRC_PACK/native/qtbase-everywhere-src-6.11.2.tar.xz" -C "$WORK/src"
+  tar -xJf "$SRC_PACK/native/qtsvg-everywhere-src-6.11.2.tar.xz" -C "$WORK/src"
+  tar -xJf "$SRC_PACK/native/pyside-setup-everywhere-src-6.11.2.tar.xz" -C "$WORK/src"
+  cd "$WORK/build-qtbase"
+  "$WORK/src/qtbase-everywhere-src-6.11.2/configure" \
+    -prefix "$QT_PREFIX" -opensource -confirm-license -release -shared \
+    -framework -nomake examples -nomake tests -- \
+    -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0
+  cmake --build . --parallel 8
+  cmake --install .
+  cd "$WORK/build-qtsvg"
+  "$QT_PREFIX/bin/qt-configure-module" "$WORK/src/qtsvg-everywhere-src-6.11.2"
+  cmake --build . --parallel 8
+  cmake --install .
+
+Review the Qt configure summary. Preserve shared frameworks, release mode,
+arm64, OpenGL, Widgets, PrintSupport, Test and DBus. Install any development
+headers needed for an enabled optional feature, or make an intentional
+interface-compatible feature choice. The shipped build does not use QtNetwork,
+QML or QtQuick. Do not copy extra development tools/modules into the app.
+Keep the configure summary and CMakeCache.txt for your modified build. Newly
+introduced non-system runtime dependencies need their own deployment/notices.
+
+Create a clean Python development environment with the listed build tools.
+Set LLVM_INSTALL_DIR to the installed LLVM/libclang prefix if autodetection
+does not find it, then use the archive's build driver:
+
+  cd "$WORK/src/pyside-setup-everywhere-src-6.11.2"
+  python3.12 -m venv "$WORK/pyside-env"
+  . "$WORK/pyside-env/bin/activate"
+  # Install the archive's build requirements from a prepared local wheelhouse.
+  # Example: python -m pip install --no-index --find-links=/path/to/build-wheels \
+  #          setuptools wheel packaging cmake ninja
+  python setup.py bdist_wheel --ignore-git --parallel=8 \
+    --qtpaths="$QT_PREFIX/bin/qtpaths" --standalone --no-qt-tools \
+    --limited-api=yes --macos-arch=arm64 --macos-deployment-target=15.0 \
+    --module-subset=Core,Gui,Widgets,OpenGL,OpenGLWidgets,Svg,SvgWidgets,PrintSupport,Test,DBus
+
+The driver builds Shiboken and PySide together. Use the produced shiboken6 and
+PySide6 Essentials wheels as a coordinated set if replacing their ABI-bearing
+parts. Install into a separate development environment first and check imports,
+qVersion(), QLibraryInfo.build(), a Widgets window and an OpenGL render.
+Changing only Qt code with an unchanged interface can use the existing PySide
+bindings. Changes to interfaces can require rebuilding the matching bindings.
+
+MAC INSTALLATION AND REPLACEMENT
+
+Quit the app. Make a user-owned copy and work on that copy, preserving aliases:
+
+  export ORIGINAL="/Applications/地震数据查看器.app"
+  export COPY="$WORK/Seismic Data Viewer Modified.app"
+  ditto "$ORIGINAL" "$COPY"
+
+The native library root is Contents/Frameworks. Qt framework binaries are at
+PySide6/Qt/lib/Qt<Name>.framework/Versions/A/Qt<Name>; Qt plug-ins are under
+PySide6/Qt/plugins. PySide binding extensions and libpyside6 are under PySide6;
+libshiboken6 is under shiboken6. Alias files such as Contents/Frameworks/QtGui
+point to the real library. Preserve every alias and replace the real file.
+Use the delivered final-native manifest to locate every shipped instance.
+
+Example: replace an interface-compatible QtGui binary while retaining the
+existing framework resources and alias structure:
+
+  export QTGUI="$COPY/Contents/Frameworks/PySide6/Qt/lib/QtGui.framework/Versions/A/QtGui"
+  cp "$QT_PREFIX/lib/QtGui.framework/Versions/A/QtGui" "$QTGUI"
+
+For a coordinated PySide/Shiboken replacement, copy their new extensions,
+shared support libraries and needed Python portions to the existing relative
+locations. Their Python portions are external files under Contents/Resources
+(with Frameworks links where applicable), not exclusively inside PYZ. Replace
+those portions too when modified; remove their obsolete __pycache__ files.
+Keep the matching plug-ins/resources when your change requires them.
+
+A newly built Mach-O may still reference its development prefix or full
+framework names. This packaged app uses @rpath/QtGui, @rpath/QtCore and analogous
+aliases at Contents/Frameworks. Normalize each NEW binary's Qt/support-library
+references and give it an RPATH back to that root. The following script accepts
+the copied app root followed by the actual newly copied Mach-O paths. It only
+rewrites references for which a same-named root alias exists; inspect all other
+non-system dependencies separately with otool -L.
+
+python3 - "$COPY" "$QTGUI" <<'PY'
+import os, re, subprocess, sys
+from pathlib import Path
+root = Path(sys.argv[1]).resolve() / 'Contents/Frameworks'
+for value in sys.argv[2:]:
+    binary = Path(value).resolve()
+    subprocess.run(['codesign', '--remove-signature', str(binary)],
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    info = subprocess.check_output(['otool', '-L', str(binary)], text=True)
+    for line in info.splitlines()[1:]:
+        old = line.strip().split(' (compatibility')[0]
+        basename = old.rsplit('/', 1)[-1]
+        if (root / basename).exists() and not old.startswith(('/usr/lib/', '/System/Library/')):
+            new = '@rpath/' + basename
+            if old != new:
+                subprocess.run(['install_name_tool', '-change', old, new, str(binary)], check=True)
+    own = subprocess.check_output(['otool', '-D', str(binary)], text=True).splitlines()
+    if len(own) > 1:
+        subprocess.run(['install_name_tool', '-id', '@rpath/' + binary.name, str(binary)], check=True)
+    commands = subprocess.check_output(['otool', '-l', str(binary)], text=True)
+    rpath = '@loader_path/' + os.path.relpath(root, binary.parent)
+    existing = re.findall(r'cmd LC_RPATH\s+cmdsize \d+\s+path (.*?) \(offset', commands)
+    if rpath not in existing:
+        subprocess.run(['install_name_tool', '-add_rpath', rpath, str(binary)], check=True)
+PY
+
+Some linkers need -Wl,-headerpad_max_install_names when compiling to leave
+space for install-name edits. If install_name_tool reports insufficient space,
+rebuild with that linker flag; do not truncate paths or ignore the error.
+
+Re-sign the user-owned copy locally after modifications. This is local signing,
+not the publisher's distribution signing, and requires no publisher private key:
+
+cat > "$WORK/replacement-entitlements.plist" <<'PLIST'
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>com.apple.security.cs.disable-library-validation</key><true/>
+</dict></plist>
+PLIST
+  codesign --force --deep --sign - --entitlements "$WORK/replacement-entitlements.plist" "$COPY"
+  codesign --verify --deep --strict "$COPY"
+  "$COPY/Contents/MacOS/Seismic Data Viewer"
+
+The --deep operation above is a local-copy convenience, not a shipping signing
+recipe. Preserve your changed sources and original app backup. Local platform
+security prompts are handled with the operating system's normal user controls;
+the application does not require the publisher's signature/hash on replacements.
+Check startup, file loading, SVG export, volume rendering and console use. An
+ABI/dependency failure requires correcting the replacement build, not publisher
+permission. Any distributor-imposed control preventing a compatible modified
+library from running must be corrected before that distributor ships the app.
+
+WINDOWS NATIVE BUILD AND REPLACEMENT
+
+Use an x64 MSVC development shell and the Qt 6.11 supported Windows SDK/toolchain,
+CMake, Ninja, CPython 3.12 x64 headers and libclang. Build on Windows x64 rather
+than treating the Mac commands as a Windows cross-compilation procedure. After
+extracting the same three archives into C:\seisgen-libraries\src, for example:
+
+  set WORK=C:\seisgen-libraries
+  set QT_PREFIX=C:\seisgen-libraries\qt-6.11.2
+  mkdir %WORK%\build-qtbase
+  cd /d %WORK%\build-qtbase
+  call %WORK%\src\qtbase-everywhere-src-6.11.2\configure.bat -prefix %QT_PREFIX% -opensource -confirm-license -release -shared -nomake examples -nomake tests
+  cmake --build . --parallel 8
+  cmake --install .
+  mkdir %WORK%\build-qtsvg
+  cd /d %WORK%\build-qtsvg
+  call %QT_PREFIX%\bin\qt-configure-module.bat %WORK%\src\qtsvg-everywhere-src-6.11.2
+  cmake --build . --parallel 8
+  cmake --install .
+  cd /d %WORK%\src\pyside-setup-everywhere-src-6.11.2
+  python setup.py bdist_wheel --ignore-git --parallel=8 --qtpaths=%QT_PREFIX%\bin\qtpaths.exe --standalone --no-qt-tools --limited-api=yes --module-subset=Core,Gui,Widgets,OpenGL,OpenGLWidgets,Svg,SvgWidgets,PrintSupport,Test,DBus
+
+Use the actual target inventory: a platform may not provide DBus, so preserve
+the modules actually shipped on that target rather than inventing a DBus DLL.
+Do not deploy additional Qt/QML tools merely because a development build made
+them. Test your new libraries/bindings in a separate development environment.
+
+Close the viewer and copy the entire installed onedir directory somewhere you
+control. In the copy, replace every applicable Qt6*.dll, binding .pyd, PySide/
+Shiboken support DLL and required plug-in/resource at the path in the installed
+final-native manifest. Common locations are _internal\PySide6 and
+_internal\shiboken6; the exact manifest wins over example paths. Replace external
+covered Python portions when changed. Preserve names, x64 architecture, CPython
+limited ABI and compatible interfaces. Launch the copied Seismic Data Viewer.exe;
+it uses those installed libraries without reinstalling the official environment.
+Authenticode publisher keys are not required for the application's replacement
+mechanism. See THIRD-PARTY-LIBRARY-REPLACEMENT.txt for the Windows layout/rights.
+
+MPL/EPL COVERED MATERIAL AND MODIFICATIONS
+
+The delivery contains the following preferred-source forms and retained notices:
+
+  certifi 2026.7.22: python/certifi-2026.7.22.tar.gz
+    certifi/cacert.pem and certifi/core.py; MPL notice/license in the archive.
+  tqdm 4.70.1: python/tqdm-4.70.1.tar.gz
+    tqdm/std.py and the rest of the package; its MPL-2.0/MIT license notices.
+  debugpy 1.8.22: python/debugpy-1.8.22.tar.gz
+    src/debugpy/_vendored/pydevd, including Python/Cython/C++ attach sources,
+    setup_pydevd_cython.py and attach_to_process platform build scripts.
+    src/debugpy/ThirdPartyNotices.txt contains the actual EPL-1.0 text and
+    additional original notices; the top-level debugpy license is MIT.
+  pyzmq 27.2.0: python/pyzmq-27.2.0.tar.gz
+    CMakeLists.txt, buildutils/bundle.py and tools/install_libzmq.sh identify
+    the bundled native versions/options; the Python binding is BSD licensed.
+  ZeroMQ 4.3.5: native/zeromq-4.3.5.tar.gz
+    src/, include/, configure, CMakeLists.txt and MPL-2.0 license.
+  Qt Public Suffix List:
+    native/publicsuffix-list-e452c7058d6946bd76952b128c12f5ce87a5acb8.tar.gz
+    public_suffix_list.dat is the preferred MPL source. QtBase identifies this
+    commit in src/3rdparty/libpsl/qt_attribution.json and supplies psl_data.cpp,
+    qtpatches.diff, src/psl-make-dafsa and util/update_public_suffix_list.sh.
+
+No application publisher changes were made to these covered sources. Bytecode
+compilation, packaging and Mach-O load-command relocation do not conceal a
+source patch. If you modify a covered source file, preserve its original terms
+and supply your applicable modified source/notices when redistributing it.
+MPL/EPL source availability applies to the covered portions, not automatically
+to independent application modules merely distributed with them.
+
+To build modified Python packages, extract the desired archive, prepare its
+pyproject.toml/setup.py build prerequisites locally, then run, for example:
+
+  python -m pip wheel --no-deps --no-build-isolation /path/to/extracted/package
+
+Pure Python/data changes can also be inspected directly in the delivered
+source. For native debugpy attach/Cython pieces use the supplied platform
+scripts; a wheel containing a C extension is not the preferred source itself.
+ZeroMQ can be built with its configure or CMake driver. Match the native options
+shown in pyzmq's supplied scripts when reconstructing its bundled configuration.
+The upstream pyzmq build uses libsodium 1.0.22-stable from a rolling URL:
+  https://download.libsodium.org/libsodium/releases/libsodium-1.0.22-stable.tar.gz
+The publisher's optional downloaded snapshot SHA-256 was:
+  d862511f0ef382b5a6fab6909b511053d4ff62ea11cfd820ac6269d0a0993e9d
+The exact historical wheel-build stable commit is not proved by that URL/hash.
+libsodium is ISC licensed: preserve its shipped notice; its optional source is
+not a missing mandatory MPL source archive. A compatible replacement may build
+against a suitable local libsodium. Additional build-dependency source/license
+requirements remain those dependencies' own terms.
+
+napari-resources 1.0.1 upstream source and evidence/runtime_resources.py record
+the local 1.0.1+seisgen.1 runtime transformation: remove development-time logo
+generation and its lxml dependency, preserve runtime resources/fonts/notices.
+This is the recorded first-party transformation, not disclosure of the private
+application source tree. PyInstaller 6.22.3 source includes its bootloader and
+COPYING.txt exception. Optional permissive component sources can be obtained
+from their recorded upstream URLs; absence from this compact delivery is not
+itself an additional source-disclosure obligation.
+
+STANDALONE PYTHON AND NATIVE NOTICE CLOSURE
+
+The runtime is CPython 3.12.15 / standalone build 20261003. The corresponding
+Python-build-standalone recipe/patch archive and CPython source were collected
+by the publisher; their inclusion in a compact delivery is determined by its
+manifest, not assumed here. Primary optional source locations are:
+  https://www.python.org/ftp/python/3.12.15/Python-3.12.15.tar.xz
+  https://github.com/astral-sh/python-build-standalone/tree/20261003
+
+Installed licenses/python-runtime-20261003 preserves the matching recipe's
+CPython, OpenSSL 3, libffi, SQLite, Expat, mpdecimal, bzip2 and liblzma notices,
+plus its own build-project license and a hashed PROVENANCE.json. The observed
+Mac libpython contains the relevant native modules as built-ins; runtime
+versions confirm OpenSSL 3.5.9, SQLite 3.53.1, Expat 2.8.5 and mpdecimal 4.0.0.
+The build recipe identifies libffi 3.4.8, bzip2 1.0.8 and xz 5.8.4. macOS system
+zlib/libedit/ncurses/panel references are distinct from redistributing copies.
+Tcl/Tk and _tkinter are excluded from the intended final application; any actual
+remaining copies require reconciliation before accepting its native inventory.
+Other wheel-bundled native/font licenses remain in licenses/wheels and
+licenses/upstream. The final native audit and installed notice payload must
+agree; a structural link check alone does not prove license-notice coverage.
+
+PRIMARY REFERENCES
+
+LGPLv3, particularly section 4:
+  https://doc.qt.io/qt-6.11/lgpl.html
+GPLv3 section 1 (Corresponding Source), section 6 (delivery/installation):
+  https://doc.qt.io/qt-6.11/gpl.html
+Qt's source, replacement and notice obligations:
+  https://www.qt.io/development/open-source-lgpl-obligations
+Qt configure/build mechanics:
+  https://doc.qt.io/qt-6.11/configure-options.html
+  https://doc.qt.io/qt-6.11/macos-building.html
+  https://doc.qt.io/qt-6.11/windows-building.html
+PySide/Shiboken upstream build driver:
+  https://doc.qt.io/qtforpython-6.11/building_from_source/index.html
+MPL 2.0 source availability and larger works, sections 3.1–3.4:
+  https://www.mozilla.org/en-US/MPL/2.0/
+The actual debugpy/PyDev.Debugger EPL and other notices are supplied with its
+versioned source archive and installed notices, not replaced by a website link.

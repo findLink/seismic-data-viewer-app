@@ -1,0 +1,139 @@
+Seismic Data Viewer — third-party library rights and replacement
+Document version: 2026-10-16
+
+NOTICE
+
+This application uses PySide6 Essentials and Shiboken6 6.11.2 and eligible
+Qt 6.11.2 libraries under the LGPLv3 option, together with napari 0.9.2,
+Python 3.12.15 and other independently licensed components. Eligibility is
+determined for each shipped library; some Qt modules/tools have other terms.
+The full installed inventory and original license texts control. Presence of
+a GPL license text among those notices does not select GPL for independent
+proprietary application code.
+
+You may modify/replace LGPL-covered library portions and reverse engineer the
+combined application for debugging those modifications. You may recombine or
+relink with a modified, interface-compatible library and install and execute
+the result, subject to the applicable licenses. Application terms do not
+override those rights. No additional permission from the application publisher
+is required to exercise them. Other third-party license permissions also remain
+in force, including their permissions to copy and redistribute covered code.
+
+WINDOWS INSTALLATION LAYOUT
+
+The Windows offline installer installs a PyInstaller onedir application.
+The default per-user location is:
+
+  %LOCALAPPDATA%\Programs\Seismic Data Viewer\
+    Seismic Data Viewer.exe
+    _internal\
+      PySide6\                  external bindings, Qt DLLs and plug-ins
+      shiboken6\                external binding runtime, when collected here
+      legal\                    notices, licenses and source/build index
+
+The installer preserves the native builder's relative paths. PyInstaller may
+place supporting DLLs elsewhere under _internal; use the final binary inventory
+to locate every shipped instance. Examples are PySide6\QtCore.pyd, Qt6Core.dll,
+Qt6Gui.dll, Qt6Widgets.dll and platforms\qwindows.dll; their actual subpaths
+are those in the installed tree, rather than a promise that all examples have
+one fixed relative location. Do not rename/move only one dependency while
+leaving dependent files pointing at its previous location.
+
+The _internal directory name does not restrict your permission to inspect or
+replace libraries. The library files must remain separate installed files,
+rather than being available only inside a onefile executable or a temporary
+self-extraction directory. The single downloadable Setup executable expands
+them into this persistent directory at installation time.
+
+REPLACING LGPL LIBRARIES ON WINDOWS
+
+1. Exit the viewer and any related Python/Qt processes. Make a backup copy of
+   the entire installed application in a directory you control. Work on that
+   copy first. Keep your data and library backups outside the installation
+   directory; an upgrade/uninstall may replace/remove installer-owned files.
+
+2. Consult the build-specific inventory and accompanying corresponding-source
+   material for the exact shipped library revisions, patches, build options,
+   toolchain and dependency paths. Build your modified libraries using their
+   upstream instructions and the supplied build/installation information.
+   Use Windows x64 components compatible with the bundled CPython 3.12 ABI
+   and the interfaces expected by this build. Coordinate Qt, PySide6 and
+   Shiboken6 versions/ABIs and the runtime libraries and plug-ins they require.
+   Interface compatibility is required; an arbitrary different version is not
+   guaranteed to work.
+
+3. In the copied installation, replace the relevant external .dll/.pyd files
+   and any matching plug-ins/resources while preserving their relative names
+   and paths. Replace each shipped instance used by the application. The
+   complete PySide6/shiboken6 Python package portions must also remain
+   replaceable where changes to those portions are needed. A build must not
+   hide those covered portions solely in the executable's embedded archive.
+
+4. Launch the copied Seismic Data Viewer.exe directly. It must use the copied
+   libraries without fetching an official copy, reinstalling the locked
+   environment or rejecting the replacement merely because it has a different
+   hash or publisher signature. If a replacement fails, inspect the diagnostic
+   output and restore your backup to distinguish an interface/dependency
+   problem from a build packaging problem.
+
+5. Confirm basic startup, opening a small local data file, navigation and
+   rendering. Save your modifications separately before running an official
+   installer again. These are operational checks, not a limitation on your
+   rights or a requirement to obtain publisher approval.
+
+SIGNING AND PLATFORM CONTROLS
+
+Authenticode signing of the application/installer is a publisher-authenticity
+mechanism. The application must not require modified LGPL libraries to carry
+that publisher's private signing identity. No private signing key is required
+from the publisher to exercise library replacement in this Windows layout.
+If an organization's device policy imposes additional signing requirements,
+use a machine or policy under your control on which the modified work can run.
+Any distributor-imposed control that would prevent required replacement needs
+a working documented installation route before distribution.
+
+OTHER PLATFORMS AND STATIC COMPONENTS
+
+This layout describes the Windows onedir build only. A macOS .app uses its own
+Frameworks/Resources layout and may need local re-signing after modification;
+consult the build-specific macOS installation information before replacing it.
+Do not apply Windows DLL paths to a macOS application.
+
+This procedure addresses separately loaded libraries. It does not by itself
+satisfy obligations for a component statically linked inside another extension.
+For example, any LGPL iconv embedded in lxml must have its own applicable
+source/relinking materials or a compliant replaceable-library build. The final
+inventory must identify the actual platform-specific native closure.
+
+SOURCE DELIVERY AND RELEASE REQUIREMENTS
+
+For each distributed LGPL library, the distributor must use a valid applicable
+source-conveyance mechanism for its exact corresponding source, including
+modifications and necessary build scripts/materials. This release design uses
+offline source/build packages delivered alongside the installer in:
+
+  Seismic-Data-Viewer-<AppVersion>-third-party-sources.tar.gz
+
+The matching source archive is part of the distribution and must travel with
+the installer; it is not downloaded during installation. Full LGPLv3/GPLv3
+texts and original component notices are installed in _internal\legal\licenses.
+Read _internal\legal\source-manifest.json for exact source filenames, hashes
+and provenance, and SOURCE-BUILD-INSTRUCTIONS.txt in the same directory for
+rebuild and installation information. Other licenses, including MPL/EPL when
+present, retain their own requirements.
+
+The source-reference notices collected for the earlier source-only bootstrap
+package are not a substitute for the binary build's corresponding source.
+An upstream URL, a wheel, a version label or this document alone is not a
+complete corresponding-source package or a written source offer. Before
+distributing an installer, its publisher must verify that the documented
+materials actually accompany that build and that replacement works in practice.
+This text records required rights and the intended installation procedure;
+it does not certify a build or claim a replacement test was performed.
+
+PRIMARY REFERENCES
+
+Qt: https://www.qt.io/development/open-source-lgpl-obligations
+Qt licensing: https://doc.qt.io/qt-6/licensing.html
+LGPLv3: https://www.gnu.org/licenses/lgpl-3.0.html
+PyInstaller: https://pyinstaller.org/en/stable/operating-mode.html
