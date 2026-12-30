@@ -1,0 +1,156 @@
+name: Native installers
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Build platform
+        type: choice
+        default: all
+        options:
+          - all
+          - windows
+          - macos
+      publish_release:
+        description: Publish GitHub Release when building all platforms
+        type: boolean
+        default: true
+permissions:
+  contents: read
+jobs:
+  sync-tree:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Unpack staged source bundle if present
+        run: |
+          if [ ! -f repo-bundle-1.0.3.zip ]; then
+            echo "No staged bundle found; source tree already unpacked."
+            exit 0
+          fi
+          python3 - <<'PY'
+          import os, pathlib, zipfile
+          root = pathlib.Path(".")
+          with zipfile.ZipFile("repo-bundle-1.0.3.zip") as zf:
+              for info in zf.infolist():
+                  if info.filename.startswith((".git/", ".github/")) or ".." in info.filename:
+                      continue
+                  zf.extract(info, root)
+          for exe in ("Open Viewer.command", "scripts/view_napari.py"):
+              p = root / exe
+              if p.is_file():
+                  p.chmod(0o755)
+          os.remove("repo-bundle-1.0.3.zip")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Release v1.0.3: full bilingual UI, UX upgrades, PNG export & source tree"
+            git push origin "HEAD:${{ github.ref_name }}"
+          fi
+
+  build:
+    needs: sync-tree
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.platform == 'windows' && '["windows-2025"]' || inputs.platform == 'macos' && '["macos-15"]' || '["windows-2025","macos-15"]') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: '0.12.23'
+          enable-cache: false
+      - name: Install locked build environment
+        shell: pwsh
+        run: |
+          uv python install 3.12.15
+          uv venv --python 3.12.15 out/release-build/venv
+          $py = if ($IsWindows) { 'out/release-build/venv/Scripts/python.exe' } else { 'out/release-build/venv/bin/python' }
+          uv pip sync --python $py --require-hashes release/requirements.lock
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          "RELEASE_PYTHON=$py" >> $env:GITHUB_ENV
+      - name: Prepare isolated Mac disk-image tools
+        if: runner.os == 'macOS'
+        shell: pwsh
+        run: |
+          uv venv --python 3.12.15 out/release-build/dmg-tools
+          uv pip sync --python out/release-build/dmg-tools/bin/python --require-hashes release/dmg-requirements.lock
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Verify release behavior and collect matching sources
+        shell: pwsh
+        run: |
+          foreach ($pattern in @('test_release.py', 'test_release_sources.py', 'test_portable_notices.py', 'test_windows_runtime_assessment.py', 'test_windows_runtime_evidence.py', 'test_viewer_project.py')) {
+            & $env:RELEASE_PYTHON -m unittest discover -s tests -p $pattern -q
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+          & $env:RELEASE_PYTHON scripts/release/collect_sources.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Build installer and tag platform source archive
+        shell: pwsh
+        run: |
+          & $env:RELEASE_PYTHON scripts/release/build.py --defer-gui-test
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $target = if ($IsWindows) { 'windows-x64' } else { 'macos-arm64' }
+          $raw = Get-ChildItem dist/installers/*-third-party-sources.tar.gz | Where-Object { $_.Name -notmatch 'macos-arm64|windows-x64' } | Select-Object -First 1
+          if ($raw) {
+            $tagged = $raw.Name -replace '-third-party-sources\.tar\.gz$', "-$target-third-party-sources.tar.gz"
+            Move-Item -Force $raw.FullName (Join-Path $raw.DirectoryName $tagged)
+          }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-${{ matrix.os }}
+          path: |
+            dist/installers/*.exe
+            dist/installers/*.dmg
+            dist/installers/*.json
+            dist/installers/*.log
+            dist/installers/*third-party-sources.tar.gz
+            out/release-build/freeze/warn-*.txt
+          if-no-files-found: warn
+          retention-days: 7
+
+  publish-release:
+    needs: build
+    if: inputs.publish_release && inputs.platform == 'all'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Assemble and publish v1.0.3 GitHub Release
+        run: |
+          mkdir -p publish
+          find artifacts -type f \( -name "*.dmg" -o -name "*-setup.exe" -o -name "*-third-party-sources.tar.gz" \) -exec cp -v {} publish/ \;
+          cp -v release/INSTALL.txt publish/INSTALL.txt
+          if gh release download v1.0.2 -p "*demo-data.zip" -D /tmp 2>/dev/null; then
+            mv /tmp/*demo-data.zip publish/Seismic-Data-Viewer-1.0.3-demo-data.zip
+          fi
+          (cd publish && sha256sum * > SHA256SUMS.txt)
+          ls -lh publish/
+          if gh release view v1.0.3 >/dev/null 2>&1; then
+            gh release upload v1.0.3 publish/* --clobber
+            gh release edit v1.0.3 --title "Seismic Data Viewer 1.0.3 / 地震数据查看器 1.0.3" --notes-file release/RELEASE-NOTES-1.0.3.md --latest
+          else
+            gh release create v1.0.3 publish/* \
+              --title "Seismic Data Viewer 1.0.3 / 地震数据查看器 1.0.3" \
+              --notes-file release/RELEASE-NOTES-1.0.3.md \
+              --latest
+          fi
